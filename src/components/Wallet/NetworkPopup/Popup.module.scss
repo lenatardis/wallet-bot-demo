@@ -1,0 +1,22 @@
+@import "../../Common/Mixins/mixins";
+
+@include bottomPopUpMixin();
+
+.network-popup {
+
+  :global(.wrap) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  &__inner-wrap {
+    height: auto;
+    overflow: auto;
+  }
+
+  h2 {
+    font-size: 19px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+}

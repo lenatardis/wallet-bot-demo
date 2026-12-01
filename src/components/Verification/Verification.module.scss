@@ -1,0 +1,17 @@
+@import 'src/components/Common/Variables/variables';
+
+.block {
+  border-radius: 18px;
+  background: #0D182E;
+}
+
+.vp-wrap {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - #{$header_height});
+}
+
+.vp-button {
+  margin-top: auto;
+  margin-bottom: 25px;
+}

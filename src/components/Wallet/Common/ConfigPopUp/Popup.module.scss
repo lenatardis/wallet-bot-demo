@@ -1,0 +1,181 @@
+@import "../../../Common/Mixins/mixins";
+
+@include bottomPopUpMixin();
+
+.settings-popup {
+
+  :global(.wrap) {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  &__inner-wrap {
+    height: auto;
+    overflow: auto;
+  }
+
+  h2 {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .block {
+    background: #0D182E;
+    border-radius: 18px;
+    padding: 16px;
+
+    &:not(:last-of-type) {
+      margin-bottom: 8px;
+    }
+
+    &:last-of-type {
+      margin-bottom: 24px;
+    }
+
+    &.dropdownBlock {
+      padding: 0;
+    }
+  }
+
+  h3, label {
+    font-size: 15px;
+    font-weight: 400;
+    color: #868B96;
+    margin-bottom: 16px;
+
+    & + p, & + input {
+      font-size: 20px;
+      font-weight: 400;
+    }
+  }
+
+  label {
+    display: block;
+  }
+
+  input {
+    padding: 0;
+    border: none;
+    background: none;
+    color: #ffffff;
+    width: 100%;
+    height: 18px;
+  }
+
+  .addressBlock {
+    padding: 18px;
+    margin-bottom: 24px;
+
+    h3 {
+      margin-bottom: 24px;
+
+      & + p {
+        font-size: 16px;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .addressWrap {
+    display: flex;
+    column-gap: 8px;
+    margin-bottom: 24px;
+
+    > div:first-of-type {
+      width: 100%;
+      margin-bottom: 0;
+
+      + div {
+        width: 87px;
+        height: 87px;
+        flex: 0 0 auto;
+      }
+    }
+  }
+
+  :global(.resize) {
+    padding-top: 18px;
+  }
+
+  .saveBtn {
+    margin-bottom: 41px;
+  }
+
+  .enabledBtn {
+    opacity: 1;
+  }
+
+  .disabledBtn {
+    opacity: 0.3;
+  }
+}
+
+.createWallet {
+  input {
+    color: #3D4658;
+
+    &::placeholder {
+      color: #3D4658;
+    }
+  }
+
+  .addressBlock {
+    display: flex;
+    justify-content: space-between;
+
+    > div:nth-of-type(2) {
+      width: 51.5px;
+      height: 51px;
+    }
+  }
+}
+
+.dropdownWrap {
+  position: relative;
+  cursor: pointer;
+  padding: 18px;
+
+  span {
+    font-size: 18px;
+  }
+
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  > ul {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    bottom: 100%;
+    height: auto;
+    background: #0D182E;
+    padding-top: 5px;
+    border: 5px solid #091223;
+    border-radius: 18px;
+    z-index: 3;
+
+    li {
+      padding: 5px 18px;
+      margin-bottom: 10px;
+    }
+  }
+
+  .icon-flipped {
+    transform: rotate(180deg);
+  }
+
+  button {
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: none;
+  }
+}
+
+
+
+

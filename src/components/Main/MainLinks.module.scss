@@ -1,0 +1,21 @@
+.main-links {
+  display: flex;
+  column-gap: 6px;
+  margin-bottom: 17px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  border-radius: 18px;
+  height: 48px;
+  background: #495268;
+  width: 100%;
+
+  span {
+    display: block;
+    margin-right: 8px;
+  }
+}
