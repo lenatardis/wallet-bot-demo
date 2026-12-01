@@ -10,7 +10,7 @@ Main · Wallet (deposit, withdraw, QR, deposit addresses) · Pro (spot, exchange
 
 ## Stack
 
-React 18 · React Router 6 · Redux Toolkit · MUI date pickers · SCSS modules · Create React App
+React 18 · React Router 6 · Redux Toolkit · MUI date pickers · SCSS modules · Vite
 
 ## Differences from the Telegram version
 
@@ -19,9 +19,13 @@ React 18 · React Router 6 · Redux Toolkit · MUI date pickers · SCSS modules 
 
 ## Run locally
 
+Requires Node.js 20.19+ or 22.12+.
+
 ```bash
 npm install
-npm start
+npm run dev       # dev server
+npm run build     # production build into build/
+npm run preview   # serve the production build locally
 ```
 
 ## Deploy
