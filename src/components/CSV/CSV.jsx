@@ -1,5 +1,5 @@
 import React, {useEffect} from 'react';
-import styles from "./CVV.module.scss";
+import styles from "./CSV.module.scss";
 import Header from "../Common/Header/Header"
 import {useState} from "react";
 import RadioButton from "../Common/RadioButton/RadioButton";
@@ -13,8 +13,9 @@ import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import Button from "../Common/Button";
 import EmptyList from "../Common/EmptyList/EmptyList";
+import {showDemoNotice} from "../Common/DemoNotice/DemoNotice";
 
-const CVV = () => {
+const CSV = () => {
     const [selectedOption1, setSelectedOption1] = useState('Orders');
     const [selectedOption2, setSelectedOption2] = useState('Last 7d');
     const [selectedOption3, setSelectedOption3] = useState('');
@@ -72,8 +73,8 @@ const CVV = () => {
 
     return (
         <div>
-            <Header back text="History CVV"/>
-            <div className={`${styles['cvv-wrap']} wrap`}>
+            <Header back text="History CSV"/>
+            <div className={`${styles['csv-wrap']} wrap`}>
                 <h2>Type</h2>
                 <div className={styles.row}>
                     {
@@ -116,7 +117,7 @@ const CVV = () => {
                 </div>
                 <h2>Currency pair</h2>
                 <div className={`${styles.row} ${styles.row3}`}>
-                    <SearchInput name="historyCVV_search" value={searchInputValue} onSearch={setSearchInputValue}/>
+                    <SearchInput name="historyCSV_search" value={searchInputValue} onSearch={setSearchInputValue}/>
                     {
                         radioButtonInfo.option_3.map(({name, value}) => (
                             <RadioButton key={value} name={name} value={value} selected={selectedOption3}
@@ -131,10 +132,10 @@ const CVV = () => {
                     ))
                 }
                 {filteredPairs.length === 0 && <EmptyList/>}
-                <Button text="Get CVV" className={`${styles['cvv-btn']}`} handleClick={null}/>
+                <Button text="Get CSV" className={`${styles['csv-btn']}`} handleClick={() => showDemoNotice()}/>
             </div>
         </div>
     )
 }
 
-export default CVV;
+export default CSV;

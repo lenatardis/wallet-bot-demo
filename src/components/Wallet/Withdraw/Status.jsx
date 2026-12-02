@@ -12,6 +12,7 @@ import React from "react";
 import Button from "../../Common/Button";
 import CurrencyPanel from "./CurrencyPanel";
 import CopyItem from "../../Common/CopyItem/CopyItem";
+import {showDemoNotice} from "../../Common/DemoNotice/DemoNotice";
 
 const Status = () => {
     let {name} = useSelector(getCurrencyToWithdrawInfo) ?? {};
@@ -65,7 +66,7 @@ const Status = () => {
                         </div>
                         <CopyItem code={id}/>
                     </div>
-                    <Button text="View on block explorer" className={styles.btn} handleClick={null} transparent/>
+                    <Button text="View on block explorer" className={styles.btn} handleClick={() => showDemoNotice()} transparent/>
                 </div>
             </div>
         </div>

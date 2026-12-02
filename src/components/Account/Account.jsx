@@ -18,13 +18,13 @@ const Account = () => {
     }
 
     const menu = [
-        {name: 'Safety', url: '/'},
+        {name: 'Safety'},
         {name: 'Two factor verification', url: '/verification'},
-        {name: 'AML', url: '/'},
-        {name: 'Information', url: '/'},
-        {name: 'Support', url: '/'},
-        {name: 'Language', url: '/'},
-        {name: 'History CVV', url: '/cvv'}
+        {name: 'AML'},
+        {name: 'Information'},
+        {name: 'Support'},
+        {name: 'Language'},
+        {name: 'History CSV', url: '/csv'}
     ]
 
     return (

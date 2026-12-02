@@ -14,6 +14,7 @@ import IconEtherium from "../../../../assets/images/etherium.svg";
 import IconLitecoin from "../../../../assets/images/litecoin.svg";
 import IconSomecoin from "../../../../assets/images/somecoin.svg";
 import Button from "../../../Common/Button";
+import {showDemoNotice} from "../../../Common/DemoNotice/DemoNotice";
 
 
 const PopUp = ({isVisible, closePopUp}) => {
@@ -143,7 +144,7 @@ const PopUp = ({isVisible, closePopUp}) => {
                     }
                     <div className={styles.btnRow}>
                         <Button text="Done" handleClick={null} className={styles.btn}/>
-                        <Button text="Get CVV" handleClick={null} className={styles.darkBtn}/>
+                        <Button text="Get CSV" handleClick={() => showDemoNotice()} className={styles.darkBtn}/>
                     </div>
                 </div>
             </div>
