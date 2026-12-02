@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from "./Header.module.scss";
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 import IconAccount from '../../assets/images/account.svg';
 import IconQr from '../../assets/images/qr_icon.svg';
 import {useTelegram} from "../../hooks/useTelegram";

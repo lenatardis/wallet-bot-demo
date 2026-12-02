@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from "./Header.module.scss";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import IconArrowLeft from '../../../assets/images/arrow-left.svg';
 import Menu from '../../../assets/images/menu.svg';
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from "./MenuItem.module.scss";
 import IconArrRight from "../../../assets/images/arr-right.svg";
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 import {showDemoNotice} from "../DemoNotice/DemoNotice";
 
 // Without a url the item has no page in the demo, so it shows the demo notice.

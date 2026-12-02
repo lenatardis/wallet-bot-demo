@@ -1,5 +1,5 @@
 import styles from "./Navigation.module.scss";
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 import usePageName from "../../hooks/usePageName";
 import IconMain from '../../assets/images/main.svg';
 import IconWallet from '../../assets/images/wallet.svg';

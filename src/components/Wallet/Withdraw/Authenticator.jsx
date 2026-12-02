@@ -1,6 +1,6 @@
 import styles from "./Authenticator.module.scss";
 import {useDispatch, useSelector} from "react-redux";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import IconArrow from "../../../assets/images/arr-right.svg"
 import {getAddressToWithdraw, getAmountToWithdraw, getCurrencyToWithdrawInfo} from "../../../store/selectors";
 import {withdraw} from "../../../store/user-slice";

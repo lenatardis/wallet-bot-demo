@@ -4,7 +4,7 @@ import Steps from "./Steps";
 import Button from "../Common/Button";
 import Copy from "./Copy/Copy";
 import styles from "./Verification.module.scss";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 
 const Verification_step2 = () => {
     let navigate = useNavigate();

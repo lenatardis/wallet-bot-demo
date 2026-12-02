@@ -1,5 +1,5 @@
 import styles from "./NavLinks.module.scss";
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 import React from "react";
 
 const NavLinks = ({subroute, text1, text2, link1, link2}) => {

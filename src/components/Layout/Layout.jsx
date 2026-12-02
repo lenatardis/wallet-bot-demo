@@ -1,9 +1,9 @@
 import React from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import Navigation from "../Navigation/Navigation";
 import DemoBanner from "../Common/DemoBanner/DemoBanner";
 import DemoNotice from "../Common/DemoNotice/DemoNotice";
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 const Layout = () => {
     const location = useLocation();

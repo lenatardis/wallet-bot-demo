@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './MainLinks.module.scss';
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 import IconArrDown from "../../assets/images/arr_down.svg";
 import IconArrUp from "../../assets/images/arr_up.svg";
 import IconRefresh from "../../assets/images/refresh.svg";

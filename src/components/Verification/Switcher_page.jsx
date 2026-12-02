@@ -5,7 +5,7 @@ import Switcher from "./Switcher";
 import PopUp from "./Popup";
 import {getGoogleAuth} from "../../store/selectors";
 import {useSelector} from "react-redux";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 
 const SwitcherPage = () => {
     const [popUp, setPopUp] = useState(false);

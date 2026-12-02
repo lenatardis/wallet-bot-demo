@@ -3,7 +3,7 @@ import InputBlock from "./Input-block";
 import Button from "../Common/Button";
 import {useState} from "react";
 import styles from "./Verification.module.scss";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import {setGoogleAuth} from "../../store/user-slice";
 import {useDispatch} from "react-redux";
 

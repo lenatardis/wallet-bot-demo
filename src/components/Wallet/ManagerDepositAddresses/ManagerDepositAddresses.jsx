@@ -13,7 +13,7 @@ import Button from "../../Common/Button";
 import {useEffect, useState} from "react";
 import SettingsPopUp from "../SettingPopup/Popup";
 import CreateWalletPopUp from "../CreateWalletPopup/Popup";
-import {useLocation, useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router";
 import {setWalletToDepositInfo} from "../../../store/user-slice";
 
 const ManagerDepositAddresses = () => {

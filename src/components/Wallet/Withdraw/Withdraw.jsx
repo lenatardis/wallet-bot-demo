@@ -5,7 +5,7 @@ import SearchInput from "../../Common/Search/Search";
 import {useEffect, useState} from "react";
 import {useDispatch, useSelector} from "react-redux";
 import {setCurrencyToWithdraw, setCurrencyToWithdrawNetwork} from "../../../store/user-slice";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import PopUp from "../Common/Transactions/Popup/Popup";
 import EmptyList from "../../Common/EmptyList/EmptyList";
 import {balanceRows} from "../../../data/market";

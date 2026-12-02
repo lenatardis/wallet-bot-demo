@@ -7,7 +7,7 @@ import React from "react";
 import {balanceRows} from "../../../data/market";
 import {getCurrencyInfo} from "../../../store/selectors";
 import {useDispatch, useSelector} from "react-redux";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import {setSelectedCurrency} from "../../../store/user-slice";
 
 const Crypto = () => {

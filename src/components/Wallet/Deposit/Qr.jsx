@@ -10,7 +10,7 @@ import {
 import IconInfo from "../../../assets/images/info.svg";
 import CopyItem from "../../Common/CopyItem/CopyItem";
 import Button from "../../Common/Button";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 
 const QrPage = () => {
     const { name : currencyName, src } = useSelector(getCurrencyToDepositInfo) ?? {};

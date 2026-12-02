@@ -1,6 +1,6 @@
 import styles from "./Status.module.scss";
 import {useSelector} from "react-redux";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import IconArrow from "../../../assets/images/arr-right.svg"
 import {
     getAddressToWithdraw,

@@ -10,7 +10,7 @@ import {
 import IconArrow from "../../../../assets/images/arr_down.svg";
 import React from "react";
 import Button from "../../../Common/Button";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import CurrencyPanel from "../CurrencyPanel";
 import {COINS, format, formatAmount} from "../../../../data/market";
 

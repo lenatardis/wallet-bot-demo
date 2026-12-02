@@ -2,7 +2,7 @@ import styles from "./Warrant.module.scss";
 import {getExchangeAmounts} from "../../../../store/selectors";
 import {useSelector} from "react-redux";
 import IconArrow from "../../../../assets/images/arr-right.svg";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import {COINS, formatAmount} from "../../../../data/market";
 
 const Warrant = () => {

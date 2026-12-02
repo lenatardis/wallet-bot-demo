@@ -9,7 +9,7 @@ import CurrencyBlock from "../Common/CurrencyBlock/CurrencyBlock";
 import EmptyList from "../../Common/EmptyList/EmptyList";
 import {setSelectedCurrency} from "../../../store/user-slice";
 import {useSelector, useDispatch} from "react-redux";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import {getCurrencyInfo} from "../../../store/selectors";
 
 const Wallet = () => {

@@ -1,5 +1,5 @@
 import styles from "./Link.module.scss";
-import {Link} from "react-router-dom";
+import {Link} from "react-router";
 
 const LinkButton = ({title, src, img}) => {
     return (

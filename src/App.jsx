@@ -3,10 +3,8 @@ import {useTelegram} from "./hooks/useTelegram";
 import Layout from "./components/Layout/Layout";
 import Main from "./components/Main/Main";
 import ErrorPage from "./components/Common/ErrorPage/ErrorPage";
-import {
-    createHashRouter,
-    RouterProvider,
-} from "react-router-dom";
+import {createHashRouter} from "react-router";
+import {RouterProvider} from "react-router/dom";
 import './App.scss';
 
 // Every page except Main is loaded on demand, in its own chunk.
@@ -64,7 +62,7 @@ function App() {
 
     return (
         <div className="resize main-content">
-            <RouterProvider router={router} future={{v7_startTransition: true}}/>
+            <RouterProvider router={router}/>
         </div>
     );
 }

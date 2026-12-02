@@ -2,7 +2,7 @@ import Header from "../../Common/Header/Header";
 import styles from "./SelectedCurrency.module.scss";
 import {getSelectedCurrencyInfo, getNetworks} from "../../../store/selectors";
 import {useSelector, useDispatch} from "react-redux";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 import CurrencyBlock from "../Common/CurrencyBlock/CurrencyBlock";
 import IconArrowUp from "../../../assets/images/arr_up.svg";
 import IconArrowDown from "../../../assets/images/arr_down.svg";

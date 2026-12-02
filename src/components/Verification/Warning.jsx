@@ -3,7 +3,7 @@ import Header from "../Common/Header/Header";
 import styles from "./Warning.module.scss";
 import IconLock from "../../assets/images/lock.svg";
 import Button from "../Common/Button";
-import {useNavigate} from "react-router-dom";
+import {useNavigate} from "react-router";
 
 const Warning = () => {
     let navigate = useNavigate();
