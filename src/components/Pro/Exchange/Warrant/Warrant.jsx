@@ -1,27 +1,16 @@
 import styles from "./Warrant.module.scss";
-import {getGiveCurrency, getGetCurrency} from "../../../../store/selectors";
+import {getExchangeAmounts} from "../../../../store/selectors";
 import {useSelector} from "react-redux";
 import IconArrow from "../../../../assets/images/arr-right.svg";
-import IconEtherium from "../../../../assets/images/etherium.svg";
-import IconBitcoin from "../../../../assets/images/bitcoin.svg";
-import IconTether from "../../../../assets/images/tether.svg";
-import IconLitecoin from "../../../../assets/images/litecoin.svg";
 import {useNavigate} from "react-router-dom";
+import {COINS, formatAmount} from "../../../../data/market";
 
 const Warrant = () => {
-    let give = useSelector(getGiveCurrency);
-    let get = useSelector(getGetCurrency);
+    const {give, get, giveAmount, getAmount} = useSelector(getExchangeAmounts);
     let navigate = useNavigate();
 
-    const cryptocurrencies = [
-        {name: 'Etherium', src: IconEtherium, abbreviation: 'ETH'},
-        {name: 'Bitcoin', src: IconBitcoin, abbreviation: 'BTC'},
-        {name: 'Tether', src: IconTether, abbreviation: 'USDT'},
-        {name: 'Litecoin', src: IconLitecoin, abbreviation: 'LTC'}
-    ];
-
-    const src1 = cryptocurrencies.find(el => el.abbreviation === give).src;
-    const src2 = cryptocurrencies.find(el => el.abbreviation === get).src;
+    const src1 = COINS[give].src;
+    const src2 = COINS[get].src;
 
 
     return (
@@ -49,8 +38,8 @@ const Warrant = () => {
                             <span>{get}</span>
                         </div>
                         <div className={`${styles.row}`}>
-                            <span>0.665336</span>
-                            <span>0.5</span>
+                            <span>{formatAmount(giveAmount)}</span>
+                            <span>{formatAmount(getAmount)}</span>
                         </div>
                     </div>
                     <div className={`${styles.panel} ${styles.statusPanel}`}>
@@ -65,8 +54,8 @@ const Warrant = () => {
                     </div>
                     <div className={styles.panel}>
                         <div className={`${styles.row} ${styles.commisionRow}`}>
-                            <span>Commision</span>
-                            <span>0 ? (0,00$)</span>
+                            <span>Commission</span>
+                            <span>0 {give} (0.00$)</span>
                         </div>
                     </div>
                 </div>

@@ -81,10 +81,25 @@ $popup_gap: 111px;
     }
   }
 
+  cursor: pointer;
+
+  &--selected {
+    box-shadow: inset 0 0 0 1px #2C4A7E;
+  }
+
   img {
     display: block;
     width: 24px;
     height: 24px;
     margin-right: 16px;
   }
+}
+
+.star {
+  display: flex;
+  margin-right: 16px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
 }

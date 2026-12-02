@@ -2,7 +2,6 @@ import styles from "../Pro.module.scss";
 import Header from "../../Common/Header/Header";
 import useSubRoute from "../../../hooks/useSubRoute";
 import NavLinks from "../../Common/NavLinks/NavLinks";
-import IconTether from "../../../assets/images/tether_min.svg";
 import IconSelect from "../../../assets/images/select.svg";
 import React, {useEffect, useState} from "react";
 import RadioButton from "../../Common/RadioButton/RadioButton";
@@ -11,6 +10,9 @@ import BtnBlock from "./BtnBlock";
 import HistoryPopUp from "./HistoryPopUp/HistoryPopUp";
 import CurrencyPopUp from "./CurrencyPopUp/CurrencyPopUp";
 import CustomRange from "./CustomRange/CustomRange";
+import {useSelector} from "react-redux";
+import {getCurrencyInfo} from "../../../store/selectors";
+import {COINS, rate, balanceOf, toNumber, formatIn, formatPrice, formatAmount, plainPrice} from "../../../data/market";
 
 const Spot = () => {
     let subroute = useSubRoute();
@@ -19,13 +21,12 @@ const Spot = () => {
     const [selectedOption3, setSelectedOption3] = useState('Orders\' history');
     const [historyPopUp, setHistoryPopUp] = useState(false);
     const [currencyPopUp, setCurrencyPopUp] = useState(false);
-    const [searchInputValue, setSearchInputValue] = useState('');
-    const [selectedCurrency, setSelectedCurrency] = useState('FIAT');
-    const [checked, setChecked] = useState(false);
     const [percent, setPercent] = useState(0);
-    const [limitPrice, setLimitPrice] = useState('0.9154');
-    let balance = '2,655.0498';
-    let marketPrice = '0.9154';
+    const [pair, setPair] = useState(['ETH', 'USDT']);
+    const [base, quote] = pair;
+    const marketPrice = rate(base, quote);
+    const [limitPrice, setLimitPrice] = useState(() => plainPrice(marketPrice));
+    const currencyInfo = useSelector(getCurrencyInfo);
 
 
     useEffect(() => {
@@ -73,22 +74,14 @@ const Spot = () => {
         setCurrencyPopUp(false);
     }
 
-    const handleCheckBox = () => {
-        setChecked(checked => !checked);
+    const selectPair = (newPair) => {
+        setPair(newPair);
+        setLimitPrice(plainPrice(rate(newPair[0], newPair[1])));
     }
 
     const updatePercent = (value) => {
         setPercent(value.toFixed(0));
     }
-
-    const processNumericValue = (displayValue) => {
-        const inputString = String(displayValue);
-        const numericValue = parseFloat(inputString.replace(/,/g, ''));
-        return numericValue;
-    }
-
-    const formatNumber = (value, digits) =>
-        value.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
 
     // Limit price: digits and one decimal point only
     const handleLimitPriceChange = (value) => {
@@ -97,9 +90,15 @@ const Spot = () => {
     }
 
     const isLimit = selectedOption2 === 'Limit';
-    const price = isLimit ? limitPrice : marketPrice;
-    const quantity = processNumericValue(balance) * (parseInt(percent) / 100);
-    const total = quantity * (parseFloat(price) || 0);
+    const isBuy = selectedOption1 === 'Buy';
+    const price = isLimit ? toNumber(limitPrice) : marketPrice;
+    const share = parseInt(percent) / 100;
+
+    // Buy spends the quote currency, Sell spends the base currency
+    const balanceCoin = isBuy ? quote : base;
+    const balance = balanceOf(currencyInfo, balanceCoin);
+    const total = isBuy ? balance * share : balance * share * price;
+    const quantity = isBuy ? (price > 0 ? total / price : 0) : balance * share;
 
     return (
         <div>
@@ -109,9 +108,9 @@ const Spot = () => {
                           link2={'/pro/spot'}/>
                 <div className={`${styles['row']} ${styles['main-row']}`}>
                     <span onClick={openCurrencyPopUp}>
-                        <img src={IconTether} alt=""/>
-                        <span>USDT/EUR</span>
-                        <span>344256.35</span>
+                        <img src={COINS[base].src} alt="" className={styles['pair-icon']}/>
+                        <span>{base}/{quote}</span>
+                        <span>{formatPrice(marketPrice)}</span>
                         <img src={IconSelect} alt=""/>
                     </span>
                     {
@@ -129,19 +128,21 @@ const Spot = () => {
                         ))
                     }
                 </div>
-                <MarketPrice title={`${selectedOption2} price`} currency="EUR" value={price}
+                <MarketPrice title={`${selectedOption2} price`} currency={quote}
+                             value={isLimit ? limitPrice : formatPrice(marketPrice)}
                              onChange={isLimit ? handleLimitPriceChange : undefined}/>
                 <div className={`${styles.row} ${styles.totalRow}`}>
-                    <MarketPrice title="Quantity" currency="USDT" value={formatNumber(quantity, 4)}/>
-                    <MarketPrice title="Total" currency="EUR" value={formatNumber(total, 2)}/>
+                    <MarketPrice title="Quantity" currency={base} value={formatAmount(quantity)}/>
+                    <MarketPrice title="Total" currency={quote} value={formatIn(quote, total)}/>
                 </div>
                 <CustomRange updateRangeValue={(value) => updatePercent(value)}/>
                 <div className={styles.balance}>
                     <span>Available balance</span>
-                    <span>{balance} USDT</span>
+                    <span>{formatAmount(balance)} {balanceCoin}</span>
                 </div>
-                <BtnBlock option={selectedOption1} priceType={selectedOption2} price={price}
-                          quantity={formatNumber(quantity, 4)} total={formatNumber(total, 2)}/>
+                <BtnBlock option={selectedOption1} priceType={selectedOption2} base={base} quote={quote}
+                          price={formatPrice(price)}
+                          quantity={formatAmount(quantity)} total={formatIn(quote, total)}/>
                 <div className={`${styles['row']} ${styles['order-row']}`}>
                     {
                         radioButtonInfo.option_3.map(({name, value}) => (
@@ -152,12 +153,7 @@ const Spot = () => {
                 </div>
                 <HistoryPopUp closePopUp={closeHistoryPopUp} isVisible={historyPopUp}/>
                 <CurrencyPopUp closePopUp={closeCurrencyPopUp} isVisible={currencyPopUp}
-                               searchInputValue={searchInputValue}
-                               setSearchInputValue={setSearchInputValue}
-                               selectedCurrency={selectedCurrency}
-                               setSelectedCurrency={setSelectedCurrency}
-                               checked={checked} setChecked={handleCheckBox}
-                />
+                               selectedPair={pair} onSelectPair={selectPair}/>
             </div>
         </div>
     )

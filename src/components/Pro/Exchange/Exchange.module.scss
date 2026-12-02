@@ -145,3 +145,53 @@
     font-size: 15px;
   }
 }
+// Editable "Give" amount, styled like the read-only number
+.amount-input {
+  width: 45%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+
+  &::placeholder {
+    color: #90959F;
+  }
+}
+
+.number--filled {
+  color: #ffffff;
+}
+
+.error {
+  color: #BA5349;
+}
+
+.availability-row p {
+  display: flex;
+  align-items: center;
+  height: 11px; // text line height; the Max button overflows it slightly instead of growing the block
+  white-space: nowrap;
+}
+
+// Same height as the "available" text line, so the block doesn't grow.
+// Two classes to beat `.exchange-block__item button` (the 24x24 dropdown arrow)
+.availability-row .maxButton {
+  width: auto;
+  height: 14px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 6px;
+  background: #2C4A7E;
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 14px;
+  cursor: pointer;
+}
+
+.disabledBtn {
+  opacity: 0.5;
+  cursor: default;
+}

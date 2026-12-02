@@ -1,16 +1,22 @@
 import styles from "./CurrencyPopUp.module.scss";
 import React from "react";
-import IconStar from "../../../../assets/images/star.svg";
+import StarIcon from "./StarIcon";
 
-const ListItem = ({text1, text2}) => {
+// One trading pair: tap the row to select it, tap the star to add it to favourites
+const ListItem = ({pair, price, favourite, selected, onSelect, onToggleFavourite}) => {
     return (
-        <div className={`${styles['list-item']}`}>
+        <div className={`${styles['list-item']} ${selected ? styles['list-item--selected'] : ''}`}
+             onClick={onSelect} role="button">
             <div>
                 <div>
-                    <img src={IconStar} alt=""/>
-                    <span>{text1}</span>
+                    <button type="button" className={styles.star} aria-pressed={favourite}
+                            aria-label={favourite ? `Remove ${pair} from favourites` : `Add ${pair} to favourites`}
+                            onClick={(e) => { e.stopPropagation(); onToggleFavourite(); }}>
+                        <StarIcon filled={favourite}/>
+                    </button>
+                    <span>{pair}</span>
                 </div>
-                <span>{text2}</span>
+                <span>{price}</span>
             </div>
         </div>
     )

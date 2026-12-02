@@ -12,7 +12,7 @@ const initialState = {
     ],
 
     exchange:
-        {give: 'ETH', get: 'BTC'},
+        {give: 'ETH', get: 'BTC', giveAmount: 0, getAmount: 0},
 
     selectedCurrency: 'USDT',
 
@@ -78,6 +78,11 @@ const userSlice = createSlice({
     reducers: {
         setGiveCurrency(state, action) {
             state.exchange.give = action.payload;
+        },
+
+        setExchangeAmounts(state, action) {
+            state.exchange.giveAmount = action.payload.giveAmount;
+            state.exchange.getAmount = action.payload.getAmount;
         },
 
         setGetCurrency(state, action) {
@@ -168,6 +173,7 @@ export default userSlice.reducer;
 export const {
     setGiveCurrency,
     setGetCurrency,
+    setExchangeAmounts,
     setSelectedCurrency,
     setNetwork,
     updateName,

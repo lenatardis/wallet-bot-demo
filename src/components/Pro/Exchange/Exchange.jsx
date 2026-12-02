@@ -3,74 +3,85 @@ import Header from "../../Common/Header/Header";
 import useSubRoute from "../../../hooks/useSubRoute";
 import NavLinks from "../../Common/NavLinks/NavLinks";
 import React, {useState, useRef} from "react";
-import IconEtherium from "../../../assets/images/etherium.svg";
-import IconBitcoin from "../../../assets/images/bitcoin.svg";
 import IconUp from "../../../assets/images/up.svg";
 import IconVerticalSwitch from "../../../assets/images/switch-vertical.svg";
-import IconTether from "../../../assets/images/tether.svg";
-import IconLitecoin from "../../../assets/images/litecoin.svg";
 import useClickOutside from "../../../hooks/useClickOutside";
 import Button from "../../Common/Button";
 import {useSelector, useDispatch} from "react-redux";
 import {useNavigate} from "react-router-dom";
-import {setGiveCurrency, setGetCurrency} from "../../../store/user-slice";
-import {getGetCurrency, getGiveCurrency} from "../../../store/selectors";
+import {setGiveCurrency, setGetCurrency, setExchangeAmounts} from "../../../store/user-slice";
+import {getCurrencyInfo, getGetCurrency, getGiveCurrency} from "../../../store/selectors";
+import {COINS, rate, balanceOf, toNumber, formatAmount, formatPrice} from "../../../data/market";
 
-const cryptocurrencies = [
-    {name: 'Etherium', src: IconEtherium, abbreviation: 'ETH', available: '2,655.08984'},
-    {name: 'Bitcoin', src: IconBitcoin, abbreviation: 'BTC', available: '2,655.04'},
-    {name: 'Tether', src: IconTether, abbreviation: 'USDT', available: '2,655.0498'},
-    {name: 'Litecoin', src: IconLitecoin, abbreviation: 'LTC', available: '1.0000'}
-];
+// Coins that can be exchanged (crypto only)
+const EXCHANGE_COINS = ['ETH', 'BTC', 'USDT', 'LTC', 'BNB', 'TRX'];
+
+const CurrencySelect = ({selected, onSelect}) => {
+    const [open, setOpen] = useState(false);
+    const ref = useRef(null);
+    useClickOutside(ref, () => setOpen(false));
+
+    return (
+        <div className={styles.dropdownWrap} ref={ref}>
+            <div onClick={() => setOpen(isOpen => !isOpen)}>
+                <img src={COINS[selected].src} alt="" className={styles['currency-img']}/>
+                <span>{COINS[selected].name}</span>
+                <button type="button">
+                    <img src={IconUp} alt="" className={`${!open ? styles['icon-flipped'] : ''}`}/>
+                </button>
+            </div>
+            {open && <ul className={styles.dropdownList}>
+                {EXCHANGE_COINS.map(code => (
+                    <li key={code} onClick={() => { onSelect(code); setOpen(false); }}>
+                        <img src={COINS[code].src} alt=""/>
+                        <span>{COINS[code].name}</span>
+                    </li>
+                ))}
+            </ul>}
+        </div>
+    );
+};
 
 const Exchange = () => {
     let subroute = useSubRoute();
-
-    let give = useSelector(getGiveCurrency);
-    let get = useSelector(getGetCurrency);
-    let initialValue1 = cryptocurrencies.find(el => el.abbreviation === give) || cryptocurrencies[0];
-    let initialValue2 = cryptocurrencies.find(el => el.abbreviation === get) || cryptocurrencies[1];
-
-    const [selectedCrypto1, setSelectedCrypto1] = useState(initialValue1);
-    const [selectedCrypto2, setSelectedCrypto2] = useState(initialValue2);
-
-    const [dropDownOpen1, setDropDownOpen1] = useState(false);
-    const [dropDownOpen2, setDropDownOpen2] = useState(false);
-
-    const dropdownRef1 = useRef(null);
-    const dropdownRef2 = useRef(null);
-
-    useClickOutside(dropdownRef1, () => setDropDownOpen1(false));
-    useClickOutside(dropdownRef2, () => setDropDownOpen2(false));
-
     const dispatch = useDispatch();
+    let navigate = useNavigate();
 
-    const handleSelect1 = (crypto) => {
-        setSelectedCrypto1(crypto);
-        dispatch(setGiveCurrency(crypto.abbreviation));
-        setDropDownOpen1(false);
-    };
+    const give = useSelector(getGiveCurrency);
+    const get = useSelector(getGetCurrency);
+    const currencyInfo = useSelector(getCurrencyInfo);
 
-    const handleSelect2 = (crypto) => {
-        setSelectedCrypto2(crypto);
-        dispatch(setGetCurrency(crypto.abbreviation));
-        setDropDownOpen2(false);
-    };
-
+    const [amount, setAmount] = useState('');
     const [swapTurns, setSwapTurns] = useState(0);
 
-    // Swap "Give" and "Get" currencies
-    const handleSwap = () => {
-        setSelectedCrypto1(selectedCrypto2);
-        setSelectedCrypto2(selectedCrypto1);
-        dispatch(setGiveCurrency(selectedCrypto2.abbreviation));
-        dispatch(setGetCurrency(selectedCrypto1.abbreviation));
-        setDropDownOpen1(false);
-        setDropDownOpen2(false);
+    const giveAmount = toNumber(amount);
+    const exchangeRate = rate(give, get);
+    const getAmount = giveAmount * exchangeRate;
+    const giveAvailable = balanceOf(currencyInfo, give);
+    const getAvailable = balanceOf(currencyInfo, get);
+    const notEnough = giveAmount > giveAvailable;
+    const canExchange = giveAmount > 0 && !notEnough;
+
+    const swap = () => {
+        dispatch(setGiveCurrency(get));
+        dispatch(setGetCurrency(give));
         setSwapTurns(turns => turns + 1);
     };
 
-    let navigate = useNavigate();
+    // Picking the coin that's already on the other side swaps them
+    const selectGive = (code) => (code === get ? swap() : dispatch(setGiveCurrency(code)));
+    const selectGet = (code) => (code === give ? swap() : dispatch(setGetCurrency(code)));
+
+    // Digits and one decimal point only
+    const handleAmountChange = (e) => {
+        setAmount(e.target.value.replace(',', '.').replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1'));
+    };
+
+    const handleExchange = () => {
+        if (!canExchange) return;
+        dispatch(setExchangeAmounts({giveAmount, getAmount}));
+        navigate('/pro/exchange/warrant');
+    };
 
     return (
         <div>
@@ -82,70 +93,51 @@ const Exchange = () => {
                         <div className={`${styles['exchange-block__item']}`}>
                             <div className={`${styles['title-row']}`}>
                                 <h2>Give</h2>
-                                <h2>Spot balance {selectedCrypto1.abbreviation}</h2>
+                                <h2>Spot balance {give}</h2>
                             </div>
                             <div>
-                                <span className={`${styles['number']}`}>0.00</span>
-                                <div className={styles.dropdownWrap} ref={dropdownRef1}>
-                                    <div onClick={() => setDropDownOpen1(dropDownOpen1 => !dropDownOpen1)}>
-                                        <img src={selectedCrypto1.src} alt="" className={`${styles['currency-img']}`}/>
-                                        <span>{selectedCrypto1.name}</span>
-                                        <button>
-                                            <img src={IconUp} alt="" className={`${!dropDownOpen1 ? styles['icon-flipped'] : ''}`}/>
-                                        </button>
-                                    </div>
-                                    {dropDownOpen1 && <ul className={styles.dropdownList}>
-                                        {cryptocurrencies.map((crypto, index) => (
-                                            <li key={index} onClick={() => handleSelect1(crypto)}>
-                                                <img src={crypto.src} alt=""/>
-                                                <span>{crypto.name}</span>
-                                            </li>
-                                        ))}
-                                    </ul>}
-                                </div>
+                                <input className={`${styles['number']} ${styles['amount-input']}`} type="text"
+                                       inputMode="decimal" placeholder="0.00" value={amount}
+                                       onChange={handleAmountChange} aria-label={`Amount of ${give} to give`}/>
+                                <CurrencySelect selected={give} onSelect={selectGive}/>
                             </div>
                             <div className={`${styles['availability-row']}`}>
-                                <p>{selectedCrypto1.available} {selectedCrypto1.abbreviation} available</p>
+                                {notEnough
+                                    ? <p className={styles.error}>Not enough {give}: {formatAmount(giveAvailable)} available</p>
+                                    : <p>
+                                        {formatAmount(giveAvailable)} {give} available
+                                        {giveAvailable > 0 && (
+                                            <button type="button" className={styles.maxButton}
+                                                    onClick={() => setAmount(String(giveAvailable))}>Max</button>
+                                        )}
+                                    </p>}
                             </div>
                         </div>
                         <div className={`${styles['exchange-block__item']}`}>
                             <div className={`${styles['title-row']}`}>
                                 <h2>Get</h2>
-                                <h2>Spot balance {selectedCrypto2.abbreviation}</h2>
+                                <h2>Spot balance {get}</h2>
                             </div>
                             <div>
-                                <span className={`${styles['number']}`}>0.00</span>
-                                <div className={styles.dropdownWrap} ref={dropdownRef2}>
-                                    <div onClick={() => setDropDownOpen2(dropDownOpen2 => !dropDownOpen2)}>
-                                        <img src={selectedCrypto2.src} alt="" className={styles['currency-img']}/>
-                                        <span>{selectedCrypto2.name}</span>
-                                        <button>
-                                            <img src={IconUp} alt="" className={`${!dropDownOpen2 ? styles['icon-flipped'] : ''}`}/>
-                                        </button>
-                                    </div>
-                                    {dropDownOpen2 && <ul className={styles.dropdownList}>
-                                        {cryptocurrencies.map((crypto, index) => (
-                                            <li key={index} onClick={() => handleSelect2(crypto)}>
-                                                <img src={crypto.src} alt="" className={`${styles['currency-img']} ${!dropDownOpen2 ? styles['icon-flipped'] : ''}`}/>
-                                                <span>{crypto.name}</span>
-                                            </li>
-                                        ))}
-                                    </ul>}
-                                </div>
+                                <span className={`${styles['number']} ${giveAmount > 0 ? styles['number--filled'] : ''}`}>
+                                    {giveAmount > 0 ? formatAmount(getAmount) : '0.00'}
+                                </span>
+                                <CurrencySelect selected={get} onSelect={selectGet}/>
                             </div>
                             <div className={`${styles['availability-row']}`}>
-                                <p>{selectedCrypto2.available} {selectedCrypto2.abbreviation} available</p>
+                                <p>{formatAmount(getAvailable)} {get} available</p>
                             </div>
                         </div>
-                        <button type="button" className={`${styles['switch-button']}`} onClick={handleSwap}
+                        <button type="button" className={`${styles['switch-button']}`} onClick={swap}
                                 aria-label="Swap currencies">
                             <img src={IconVerticalSwitch} alt="" style={{transform: `rotate(${swapTurns * 180}deg)`}}/>
                         </button>
                     </div>
                     <div className={styles.rateWrap}>
-                        <p>1 {selectedCrypto1.abbreviation} = 0.05246116 {selectedCrypto2.abbreviation}</p>
+                        <p>1 {give} = {formatPrice(exchangeRate)} {get}</p>
                     </div>
-                    <Button text="Exchange" handleClick={() => navigate('/pro/exchange/warrant')}/>
+                    <Button text="Exchange" handleClick={handleExchange} disabled={!canExchange}
+                            className={!canExchange ? styles.disabledBtn : ''}/>
                 </div>
             </div>
         </div>
