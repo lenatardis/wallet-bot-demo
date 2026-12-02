@@ -23,10 +23,9 @@ const Spot = () => {
     const [selectedCurrency, setSelectedCurrency] = useState('FIAT');
     const [checked, setChecked] = useState(false);
     const [percent, setPercent] = useState(0);
-    const [quantity, setQuantity] = useState(0.9154);
-    const [total, setTotal] = useState(0);
+    const [limitPrice, setLimitPrice] = useState('0.9154');
     let balance = '2,655.0498';
-    let price= '0.9154';
+    let marketPrice = '0.9154';
 
 
     useEffect(() => {
@@ -88,15 +87,19 @@ const Spot = () => {
         return numericValue;
     }
 
-    let processedBalance = processNumericValue(balance);
+    const formatNumber = (value, digits) =>
+        value.toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
 
-    useEffect(() => {
-        setQuantity((parseFloat(processedBalance)*(parseInt(percent)/100)).toFixed(4));
-    }, [percent]);
+    // Limit price: digits and one decimal point only
+    const handleLimitPriceChange = (value) => {
+        const cleaned = value.replace(',', '.').replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');
+        setLimitPrice(cleaned);
+    }
 
-    useEffect(() => {
-       setTotal((parseFloat(quantity)* parseFloat(price)).toFixed(2));
-    }, [quantity]);
+    const isLimit = selectedOption2 === 'Limit';
+    const price = isLimit ? limitPrice : marketPrice;
+    const quantity = processNumericValue(balance) * (parseInt(percent) / 100);
+    const total = quantity * (parseFloat(price) || 0);
 
     return (
         <div>
@@ -126,17 +129,19 @@ const Spot = () => {
                         ))
                     }
                 </div>
-                <MarketPrice title={`${selectedOption2} price`} currency="EUR" price={price}/>
+                <MarketPrice title={`${selectedOption2} price`} currency="EUR" value={price}
+                             onChange={isLimit ? handleLimitPriceChange : undefined}/>
                 <div className={`${styles.row} ${styles.totalRow}`}>
-                    <MarketPrice title="Quantity" currency="USDT" quantity={quantity}/>
-                    <MarketPrice title="Total" currency="EUR" total={total}/>
+                    <MarketPrice title="Quantity" currency="USDT" value={formatNumber(quantity, 4)}/>
+                    <MarketPrice title="Total" currency="EUR" value={formatNumber(total, 2)}/>
                 </div>
                 <CustomRange updateRangeValue={(value) => updatePercent(value)}/>
                 <div className={styles.balance}>
                     <span>Available balance</span>
                     <span>{balance} USDT</span>
                 </div>
-                <BtnBlock option={selectedOption1}/>
+                <BtnBlock option={selectedOption1} priceType={selectedOption2} price={price}
+                          quantity={formatNumber(quantity, 4)} total={formatNumber(total, 2)}/>
                 <div className={`${styles['row']} ${styles['order-row']}`}>
                     {
                         radioButtonInfo.option_3.map(({name, value}) => (

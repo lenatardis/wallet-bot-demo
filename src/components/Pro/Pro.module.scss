@@ -95,6 +95,18 @@
   }
 }
 
+// Editable limit price: looks like the read-only value, with an underline as the cue
+.price-input {
+  width: 100%;
+  padding: 0 0 2px;
+  border: none;
+  border-bottom: 1px solid #2C4A7E;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 20px;
+}
+
 .totalRow {
   margin-bottom: 16px;
 }

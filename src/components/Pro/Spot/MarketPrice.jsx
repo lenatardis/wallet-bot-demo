@@ -1,7 +1,8 @@
 import styles from "../Pro.module.scss";
 import React from "react";
 
-const MarketPrice = ({title, currency, quantity, price, total}) => {
+// Read-only value, or an input when onChange is given (limit price)
+const MarketPrice = ({title, currency, value, onChange}) => {
     return (
         <div className={`${styles['market-price']}`}>
             <div>
@@ -9,10 +10,11 @@ const MarketPrice = ({title, currency, quantity, price, total}) => {
                 <span>{currency}</span>
             </div>
             <p>
-                <span>≈</span>
-                <span>
-                    {quantity? quantity : (total? total : price)}
-                </span>
+                <span>{onChange ? '' : '≈'}</span>
+                {onChange
+                    ? <input className={styles['price-input']} type="text" inputMode="decimal" value={value}
+                             onChange={(e) => onChange(e.target.value)} aria-label={title}/>
+                    : <span>{value}</span>}
             </p>
         </div>
     )

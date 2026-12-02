@@ -29,6 +29,26 @@ body {
   box-sizing: border-box;
 }
 
+// Thin dark scrollbars (desktop browsers; phones use overlay scrollbars)
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2C4A7E transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #2C4A7E;
+}
+
 body, html, p, h1, h2, h3, menu, nav, ul, ul li {
   margin: 0;
   padding: 0;
