@@ -31,7 +31,9 @@ const Header = ({back, text, menu, close, className}) => {
                 <span className={`${styles.title} headerTitle`}>{text}</span>
             )}
             {menu && (
-                <span className={styles.menu}><img src={Menu} alt="menu"/></span>
+                <span className={styles.menu} onClick={() => navigate('/account')}>
+                    <img src={Menu} alt="menu"/>
+                </span>
             )}
         </div>
     );
