@@ -8,12 +8,13 @@ import IconBnb from "../assets/images/somecoin.svg";
 import IconTrx from "../assets/images/trx.svg";
 
 export const COINS = {
-    BTC: {name: 'Bitcoin', src: IconBitcoin, usd: 64000},
-    ETH: {name: 'Ethereum', src: IconEthereum, usd: 3357.51424},
-    USDT: {name: 'Tether', src: IconTether, usd: 1},
-    LTC: {name: 'Litecoin', src: IconLitecoin, usd: 80},
-    BNB: {name: 'BNB', src: IconBnb, usd: 560},
-    TRX: {name: 'TRON', src: IconTrx, usd: 0.12},
+    // change24h: fictional 24-hour price change, %
+    BTC: {name: 'Bitcoin', src: IconBitcoin, usd: 64000, change24h: 2.14},
+    ETH: {name: 'Ethereum', src: IconEthereum, usd: 3357.51424, change24h: 0.73},
+    USDT: {name: 'Tether', src: IconTether, usd: 1, change24h: 0.01},
+    LTC: {name: 'Litecoin', src: IconLitecoin, usd: 80, change24h: -1.32},
+    BNB: {name: 'BNB', src: IconBnb, usd: 560, change24h: 0.45},
+    TRX: {name: 'TRON', src: IconTrx, usd: 0.12, change24h: -0.58},
     EUR: {name: 'Euro', usd: 1 / 0.9154, fiat: true},
 };
 

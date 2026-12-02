@@ -7,6 +7,7 @@ import EmptyList from "../../../Common/EmptyList/EmptyList";
 import CheckBox from "./Checkbox/Checkbox";
 import ListItem from "./ListItem";
 import {COINS, PAIRS, rate, formatPrice} from "../../../../data/market";
+import useStoredState from "../../../../hooks/useStoredState";
 
 // Chips filter by coin; FIAT shows pairs quoted in a fiat currency
 const FILTERS = ['All', 'BTC', 'ETH', 'USDT', 'LTC', 'BNB', 'TRX', 'FIAT'];
@@ -18,7 +19,7 @@ const CurrencyPopUp = ({closePopUp, isVisible, selectedPair, onSelectPair}) => {
     const [search, setSearch] = useState('');
     const [filter, setFilter] = useState('All');
     const [favouritesOnly, setFavouritesOnly] = useState(false);
-    const [favourites, setFavourites] = useState(['BTC/USDT', 'ETH/USDT']);
+    const [favourites, setFavourites] = useStoredState('spot-favourites', ['BTC/USDT', 'ETH/USDT'], Array.isArray);
 
     const toggleFavourite = (key) => {
         setFavourites(list => list.includes(key) ? list.filter(k => k !== key) : [...list, key]);

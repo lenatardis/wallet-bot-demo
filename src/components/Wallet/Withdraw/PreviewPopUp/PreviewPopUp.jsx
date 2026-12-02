@@ -12,12 +12,15 @@ import React from "react";
 import Button from "../../../Common/Button";
 import {useNavigate} from "react-router-dom";
 import CurrencyPanel from "../CurrencyPanel";
+import {COINS, format, formatAmount} from "../../../../data/market";
 
 const PreviewPopUp = ({closePopUp, isVisible}) => {
     let amount = useSelector(getAmountToWithdraw);
-    let randomNumber = 40.98;
-    let total = (parseFloat(amount) + randomNumber).toFixed(2);
     let {name} = useSelector(getCurrencyToWithdrawInfo) ?? {};
+    // USD value of the amount plus a ~3 USD commission, paid in the coin
+    const usdPrice = COINS[name]?.usd ?? 1;
+    const commission = 3 / usdPrice;
+    let total = format((parseFloat(amount) || 0) * usdPrice + 3, 2);
     let selectedNetwork = useSelector(getCurrencyToWithdrawNetwork);
     let address = useSelector(getAddressToWithdraw);
     let navigate = useNavigate();
@@ -54,7 +57,7 @@ const PreviewPopUp = ({closePopUp, isVisible}) => {
                         <div className={styles.totalBlock}>
                             <div>
                                 <span>Commission</span>
-                                <span>0 ? (0,00$)</span>
+                                <span>{formatAmount(commission)} {name} (3.00$)</span>
                             </div>
                             <div>
                                 <span>Total</span>

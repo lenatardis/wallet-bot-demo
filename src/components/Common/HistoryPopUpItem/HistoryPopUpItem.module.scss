@@ -78,6 +78,11 @@
     h3 + p {
       color: #537C50;
     }
+
+    // Sell side in red (Buy stays green)
+    h3 + p.sell {
+      color: #BA5349;
+    }
   }
 
   > div {
@@ -106,7 +111,7 @@
 
 }
 
-.accepted, .cancelled {
+.accepted, .cancelled, .open {
   position: relative;
   padding-left: 7px;
   font-size: 14px;
@@ -136,5 +141,13 @@
 
   &:before {
     background: #BA5349;;
+  }
+}
+
+.open {
+  color: #D9A93A;
+
+  &:before {
+    background: #D9A93A;
   }
 }

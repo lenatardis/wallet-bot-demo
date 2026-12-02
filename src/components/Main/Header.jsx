@@ -30,7 +30,7 @@ const Header = ({qr}) => {
         if (tg && typeof tg.showScanQrPopup === 'function') {
             try {
                 tg.showScanQrPopup(scanParams, onQrScanned);
-            } catch (error) {
+            } catch {
                 // Outside Telegram the method exists but isn't supported
                 showDemoNotice("QR scanner works only inside Telegram");
             }

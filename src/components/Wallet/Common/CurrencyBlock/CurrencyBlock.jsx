@@ -1,6 +1,7 @@
 import styles from "./CurrencyBlock.module.scss";
 import IconAdd from "../../../../assets/images/plus-circle.svg";
 import IconInfo from "../../../../assets/images/info.svg";
+import {formatAmount, toNumber} from "../../../../data/market";
 
 const CurrencyBlock = ({name, commercial, warrants, balance, src, handleClick, selected, deposit}) => {
 
@@ -34,7 +35,7 @@ const CurrencyBlock = ({name, commercial, warrants, balance, src, handleClick, s
                 </div>
                 <div>
                     <span>Final balance</span>
-                    <span>{balance}</span>
+                    <span>{formatAmount(toNumber(balance))}</span>
                 </div>
             </div>
             {deposit && <div className={styles.statusBlock}>

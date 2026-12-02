@@ -1,8 +1,9 @@
 import styles from "./Authenticator.module.scss";
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import {useNavigate} from "react-router-dom";
 import IconArrow from "../../../assets/images/arr-right.svg"
-import {getAmountToWithdraw, getCurrencyToWithdrawInfo} from "../../../store/selectors";
+import {getAddressToWithdraw, getAmountToWithdraw, getCurrencyToWithdrawInfo} from "../../../store/selectors";
+import {withdraw} from "../../../store/user-slice";
 import {useState} from "react";
 import IconQuestionMark from "../../../assets/images/question-mark.svg";
 import Button from "../../Common/Button";
@@ -10,7 +11,9 @@ import Button from "../../Common/Button";
 const Authenticator = () => {
     let {name, src} = useSelector(getCurrencyToWithdrawInfo) ?? {};
     let amount = useSelector(getAmountToWithdraw);
+    let address = useSelector(getAddressToWithdraw);
     let navigate = useNavigate();
+    const dispatch = useDispatch();
     const [inputValue, setInputValue] = useState('');
 
     const handleInputChange = (e) => {
@@ -22,8 +25,14 @@ const Authenticator = () => {
         }
     }
 
+    // Confirmed: record the withdrawal (lowers the balance, adds a "send" to History)
     const handleNavigation = () => {
-        navigate('/wallet/withdraw/status')
+        const value = parseFloat(amount);
+        if (name && value > 0) {
+            dispatch(withdraw({coin: name, amount: value, address}));
+        }
+        // replace: going back from the status page skips this step, so it can't withdraw twice
+        navigate('/wallet/withdraw/status', {replace: true})
     }
 
     return (

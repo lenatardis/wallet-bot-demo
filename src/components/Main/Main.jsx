@@ -19,6 +19,7 @@ const Main = () => {
         name: code,
         value: formatPrice(COINS[code].usd / COINS.USDT.usd),
         value2: `${format(usd, 2)}$`,
+        change: COINS[code].change24h,
     }));
 
     return (

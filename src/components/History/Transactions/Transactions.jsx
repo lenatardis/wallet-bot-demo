@@ -4,42 +4,32 @@ import Header from "../../Common/Header/Header";
 import NavLinks from "../../Common/NavLinks/NavLinks";
 import useSubRoute from "../../../hooks/useSubRoute";
 import React, {useState} from "react";
+import {useSelector} from "react-redux";
 import RadioButton from "../../Common/RadioButton/RadioButton";
+import EmptyList from "../../Common/EmptyList/EmptyList";
 import PopUpLink from "../PopUpLink/PopUpLink";
 import ListItem from "./ListItem";
-import PopUp from "../Transactions/PopUp/PopUp";
+import {getTransactions} from "../../../store/selectors";
+import {COINS} from "../../../data/market";
+import FilterPopUp, {initialFilter, inRange} from "../FilterPopUp/FilterPopUp";
+
+const COIN_ITEMS = Object.entries(COINS).filter(([, c]) => !c.fiat).map(([code, c]) => ({value: code, src: c.src}));
 
 const Transactions = () => {
     let subroute = useSubRoute();
-    const [selectedOption1, setSelectedOption1] = useState('All');
     const [popUp, setPopUp] = useState(false);
+    // The quick row (All / Send / Receive) and the popup's Type share filter.type
+    const [filter, setFilter] = useState(initialFilter);
+    const transactions = useSelector(getTransactions);
 
-    const radioButtonInfo = {
-        option_1: [
-            {name: "option1", value: "All"},
-            {name: "option1", value: "Send"},
-            {name: "option1", value: "Receive"},
-        ]
-    };
-
-    const listInfo = {
-        items: [
-            {name: "4WH...JRloe", value: "-191.201 USDT", date: '24-01-18', time: '20:29:05'},
-            {name: "R0v7...1TItZ", value: "+321.201 USDT", date: '24-01-15', time: '21:45:23'},
-            {name: "R0v7...1TItZ", value: "+321.201 USDT", date: '24-01-13', time: '08:12:03'},
-            {name: "R0v7...1TItZ", value: "+321.201 USDT", date: '24-01-12', time: '13:16:16'},
-            {name: "R0v7...1TItZ", value: "+321.201 USDT", date: '24-01-11', time: '14:30:01'},
-            {name: "R0v7...1TItZ", value: "+321.201 USDT", date: '24-01-10', time: '15:00:45'}
-        ]
-    }
-
-    const openPopUp = () => {
-        setPopUp(true);
-    }
-
-    const closePopUp = () => {
-        setPopUp(false);
-    }
+    const visible = transactions.filter(tx => {
+        if (filter.type !== 'All' && tx.kind !== filter.type.toLowerCase()) return false;
+        if (!inRange(filter, tx.time)) return false;
+        if (filter.item) return tx.coin === filter.item;
+        if (filter.group === 'Fiat') return !!COINS[tx.coin].fiat;
+        if (filter.group === 'Crypto') return !COINS[tx.coin].fiat;
+        return true;
+    });
 
     return (
         <div>
@@ -48,25 +38,21 @@ const Transactions = () => {
                 <NavLinks subroute={subroute} text1="Orders" link1="/history/orders" text2="Transactions"
                           link2="/history/transactions"/>
                 <div className={historyStyles.row}>
-                    {
-                        radioButtonInfo.option_1.map(({name, value}) => (
-                            <RadioButton key={value} name={name} value={value} selected={selectedOption1}
-                                         onSelect={setSelectedOption1}/>
-                        ))
-                    }
+                    {['All', 'Send', 'Receive'].map(value => (
+                        <RadioButton key={value} name="tx_kind" value={value} selected={filter.type}
+                                     onSelect={type => setFilter({...filter, type})}/>
+                    ))}
                 </div>
                 <div className={styles.linkBlock}>
-                    <PopUpLink text="Choose currency" open={openPopUp}/>
+                    <PopUpLink text="Filter" open={() => setPopUp(true)}/>
                 </div>
                 <div className={styles.transactionsBlock}>
-                    {
-                        listInfo.items.map(({name, value, date, time}, index) => (
-                            <ListItem key={index} name={name} value={value} date={date} time={time}/>
-                        ))
-                    }
+                    {visible.map(tx => <ListItem key={tx.id} transaction={tx}/>)}
+                    {visible.length === 0 && <EmptyList text="No transactions match the filter"/>}
                 </div>
             </div>
-            <PopUp closePopUp={closePopUp} isVisible={popUp}/>
+            <FilterPopUp isVisible={popUp} closePopUp={() => setPopUp(false)} filter={filter} setFilter={setFilter}
+                         typeOptions={['All', 'Send', 'Receive', 'Exchange']} itemsTitle="Currency" items={COIN_ITEMS}/>
         </div>
     )
 }

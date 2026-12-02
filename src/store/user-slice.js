@@ -5,6 +5,7 @@ import IconLitecoin from "../assets/images/litecoin.svg";
 import IconEtherium from "../assets/images/etherium.svg";
 import IconSomecoin from "../assets/images/somecoin.svg";
 import IconTRX from "../assets/images/trx.svg";
+import {seedOrders, seedTransactions, newId} from "../data/history";
 
 const initialState = {
     user: [
@@ -17,7 +18,7 @@ const initialState = {
     selectedCurrency: 'USDT',
 
     currencyInfo: [
-        {name: "USDT", commercial: 0, warrants: 0, balance: '2,655.0498', src: IconTether, networks: ['TRC20', 'ERC20']},
+        {name: "USDT", commercial: 0, warrants: 0, balance: 2655.0498, src: IconTether, networks: ['TRC20', 'ERC20']},
         {name: "BTC", commercial: 0, warrants: 0, balance: 0.0425, src: IconBitcoin, networks: ['BTC']},
         {name: "LTC", commercial: 0, warrants: 0, balance: 12.5, src: IconLitecoin, networks: ['LTC']},
         {name: "ETH", commercial: 0, warrants: 0, balance: 3, src: IconEtherium, networks: ['ERC20']},
@@ -69,8 +70,20 @@ const initialState = {
 
     walletToDepositInfo: {name:'', address:''},
 
-    googleAuth: false
+    googleAuth: false,
+
+    // Demo history: seeded, then extended by Spot orders, exchanges and withdrawals
+    orders: seedOrders(),
+    transactions: seedTransactions(),
 }
+
+// Change a coin's balance in currencyInfo (never below 0)
+const addBalance = (state, coin, delta) => {
+    const item = state.currencyInfo.find(c => c.name === coin);
+    if (item) {
+        item.balance = Math.max(0, Number(item.balance) + delta);
+    }
+};
 
 const userSlice = createSlice({
     name: 'user',
@@ -165,6 +178,50 @@ const userSlice = createSlice({
 
         setGoogleAuth(state, action) {
             state.googleAuth = action.payload;
+        },
+
+        // Spot order: market orders fill at once and move balances; limit orders stay open
+        placeOrder(state, action) {
+            const {pair, side, type, amount, price} = action.payload;
+            const [base, quote] = pair.split('/');
+            const filled = type === 'market';
+            if (filled) {
+                const total = amount * price;
+                addBalance(state, base, side === 'Buy' ? amount : -amount);
+                addBalance(state, quote, side === 'Buy' ? -total : total);
+            }
+            state.orders.unshift({
+                id: newId('o'), time: new Date().toISOString(), pair, side, type,
+                status: filled ? 'filled' : 'open', amount, price,
+            });
+        },
+
+        cancelOrder(state, action) {
+            const order = state.orders.find(o => o.id === action.payload);
+            if (order && order.status === 'open') {
+                order.status = 'cancelled';
+            }
+        },
+
+        // Exchange page: move balances and record it in Transactions
+        executeExchange(state, action) {
+            const {give, get, giveAmount, getAmount} = action.payload;
+            addBalance(state, give, -giveAmount);
+            addBalance(state, get, getAmount);
+            state.transactions.unshift({
+                id: newId('t'), time: new Date().toISOString(), kind: 'exchange',
+                coin: get, amount: getAmount, counterparty: `${give} → ${get}`,
+            });
+        },
+
+        // Withdrawal confirmed with the 2FA code
+        withdraw(state, action) {
+            const {coin, amount, address} = action.payload;
+            addBalance(state, coin, -amount);
+            state.transactions.unshift({
+                id: newId('t'), time: new Date().toISOString(), kind: 'send',
+                coin, amount: -amount, counterparty: address,
+            });
         }
     }
 });
@@ -186,5 +243,9 @@ export const {
     setCurrencyToDepositNetwork,
     setWalletToDepositInfo,
     setGoogleAuth,
-    deleteWallet
+    deleteWallet,
+    placeOrder,
+    cancelOrder,
+    executeExchange,
+    withdraw
 } = userSlice.actions;

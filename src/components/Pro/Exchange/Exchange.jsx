@@ -9,7 +9,7 @@ import useClickOutside from "../../../hooks/useClickOutside";
 import Button from "../../Common/Button";
 import {useSelector, useDispatch} from "react-redux";
 import {useNavigate} from "react-router-dom";
-import {setGiveCurrency, setGetCurrency, setExchangeAmounts} from "../../../store/user-slice";
+import {setGiveCurrency, setGetCurrency, setExchangeAmounts, executeExchange} from "../../../store/user-slice";
 import {getCurrencyInfo, getGetCurrency, getGiveCurrency} from "../../../store/selectors";
 import {COINS, rate, balanceOf, toNumber, formatAmount, formatPrice} from "../../../data/market";
 
@@ -80,6 +80,8 @@ const Exchange = () => {
     const handleExchange = () => {
         if (!canExchange) return;
         dispatch(setExchangeAmounts({giveAmount, getAmount}));
+        dispatch(executeExchange({give, get, giveAmount, getAmount}));
+        setAmount('');
         navigate('/pro/exchange/warrant');
     };
 

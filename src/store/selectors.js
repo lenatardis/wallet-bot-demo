@@ -59,3 +59,6 @@ export const getGoogleAuth = (state) => state.user.googleAuth;
 
 
 export const getExchangeAmounts = (state) => state.user.exchange;
+
+export const getOrders = (state) => state.user.orders;
+export const getTransactions = (state) => state.user.transactions;

@@ -12,11 +12,13 @@ import Button from "../../Common/Button";
 import {setAddressToWithdraw, setAmountToWithdraw} from "../../../store/user-slice";
 import PreviewPopUp from "./PreviewPopUp/PreviewPopUp";
 import {showDemoNotice} from "../../Common/DemoNotice/DemoNotice";
+import {COINS, toNumber, formatAmount} from "../../../data/market";
 
 const CurrencyToWithdraw = () => {
     const [fullAddress, setFullAddress] = useState('');
     const [contractedAddress, setContractedAddress] = useState('');
     const [showAdd, setShowAdd] = useState(true);
+    const [editingAddress, setEditingAddress] = useState(false);
     const [amount, setAmount] = useState('');
     const [rate, setRate] = useState('0.00');
     const [previewPopUp, setPreviewPopUp] = useState(false);
@@ -24,22 +26,27 @@ const CurrencyToWithdraw = () => {
 
     let {name, balance, src} = useSelector(getCurrencyToWithdrawInfo) ?? {};
     let selectedNetwork = useSelector(getCurrencyToWithdrawNetwork);
-    let exchangeCoefficient = 1;
-    const fee = 3;
-    const min = 3;
+    // USD price of the coin; fee and minimum are worth about 3 USD in that coin
+    let exchangeCoefficient = COINS[name]?.usd ?? 1;
+    const fee = 3 / exchangeCoefficient;
+    const min = 3 / exchangeCoefficient;
+    const available = toNumber(balance);
+    const amountValue = parseFloat(amount) || 0;
+    const amountError = amountValue > available ? `Not enough ${name}`
+        : (amountValue > 0 && amountValue < min ? `Minimum is ${formatAmount(min)} ${name}` : '');
 
     const {tg} = useTelegram();
 
     let dispatch = useDispatch();
 
     const handleAddressChange = (e) => {
-        let value = e.target.value;
-        if (value.length > 10) {
-            let contracted = value.slice(0, 5) + '...' + value.slice(value.length - 2, value.length);
-            setFullAddress(value);
-            setContractedAddress(contracted);
-            setShowAdd(false);
-        }
+        // Keep everything typed; the shortened form is only shown when not editing
+        let value = e.target.value.trim();
+        setFullAddress(value);
+        setContractedAddress(value.length > 10
+            ? value.slice(0, 5) + '...' + value.slice(value.length - 2, value.length)
+            : value);
+        setShowAdd(value === '');
     }
 
     let scanParams = {
@@ -58,7 +65,7 @@ const CurrencyToWithdraw = () => {
         if (tg && typeof tg.showScanQrPopup === 'function') {
             try {
                 tg.showScanQrPopup(scanParams, onQrScanned);
-            } catch (error) {
+            } catch {
                 // Outside Telegram the method exists but isn't supported
                 showDemoNotice("QR scanner works only inside Telegram");
             }
@@ -102,12 +109,12 @@ const CurrencyToWithdraw = () => {
     }, [amount, exchangeCoefficient]);
 
     useEffect(() => {
-        if (fullAddress && amount) {
+        if (fullAddress && amount && !amountError) {
             setIsButtonEnabled(true);
         } else {
             setIsButtonEnabled(false);
         }
-    }, [fullAddress, amount]);
+    }, [fullAddress, amount, amountError]);
 
     useEffect(() => {
         if (previewPopUp) {
@@ -143,7 +150,7 @@ const CurrencyToWithdraw = () => {
                             <p className={styles.name}>{name}</p>
                             <span className={styles.networkWrap}><span>{selectedNetwork}</span></span>
                         </div>
-                        <p>{balance} {name} available</p>
+                        <p>{formatAmount(available)} {name} available</p>
                     </div>
                 </div>
                 <div className={styles.networkBlock}>
@@ -152,7 +159,9 @@ const CurrencyToWithdraw = () => {
                 <div className={styles.addressRow}>
                     <div>
                         <input type="text" name="withdraw_address" placeholder="Insert address"
-                               value={contractedAddress}
+                               value={editingAddress ? fullAddress : contractedAddress}
+                               onFocus={() => setEditingAddress(true)}
+                               onBlur={() => setEditingAddress(false)}
                                onChange={handleAddressChange}/>
                         {showAdd ? <img src={IconAdd} alt=""/> : <img src={IconBin} alt="" onClick={handleDelete}/>}
                     </div>
@@ -179,10 +188,12 @@ const CurrencyToWithdraw = () => {
                         <span className={styles.max} onClick={handleMaxPaste}>Max</span>
                     </div>
                 </div>
-                <p className={styles.coeffBlock}>≈ {rate} USD</p>
-                <div className={styles.rateRow}><span>Fee</span><span>{fee} {name}</span></div>
-                <div className={styles.rateRow}><span>Minimum</span><span>{min} {name}</span></div>
-                <div className={styles.rateRow}><span>Maximum withdrawal</span><span>{balance} {name}</span></div>
+                <p className={`${styles.coeffBlock} ${amountError ? styles.amountError : ''}`}>
+                    {amountError || `≈ ${rate} USD`}
+                </p>
+                <div className={styles.rateRow}><span>Fee</span><span>{formatAmount(fee)} {name}</span></div>
+                <div className={styles.rateRow}><span>Minimum</span><span>{formatAmount(min)} {name}</span></div>
+                <div className={styles.rateRow}><span>Maximum withdrawal</span><span>{formatAmount(available)} {name}</span></div>
                 <Button text="Preview withdrawal" handleClick={openPopUp} className={`${styles.btn} ${!isButtonEnabled ? styles.disabledBtn: ''}`} disabled={!isButtonEnabled}/>
                 <PreviewPopUp closePopUp={closePreviewPopUp} isVisible={previewPopUp}/>
             </div>

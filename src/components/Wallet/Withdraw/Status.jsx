@@ -13,12 +13,15 @@ import Button from "../../Common/Button";
 import CurrencyPanel from "./CurrencyPanel";
 import CopyItem from "../../Common/CopyItem/CopyItem";
 import {showDemoNotice} from "../../Common/DemoNotice/DemoNotice";
+import {COINS, format, formatAmount} from "../../../data/market";
 
 const Status = () => {
     let {name} = useSelector(getCurrencyToWithdrawInfo) ?? {};
     let amount = useSelector(getAmountToWithdraw);
-    let randomNumber = 40.98;
-    let total = ((parseFloat(amount) || 0) + randomNumber).toFixed(2);
+    // USD value of the amount plus a ~3 USD commission, paid in the coin
+    const usdPrice = COINS[name]?.usd ?? 1;
+    const commission = 3 / usdPrice;
+    let total = format((parseFloat(amount) || 0) * usdPrice + 3, 2);
     let selectedNetwork = useSelector(getCurrencyToWithdrawNetwork);
     let address = useSelector(getAddressToWithdraw);
     let navigate = useNavigate();
@@ -56,7 +59,7 @@ const Status = () => {
                     <div className={styles.infoBlock}>
                         <div className={styles.commissionRow}>
                             <span>Commission</span>
-                            <span>0 {name} (0.00$)</span>
+                            <span>{formatAmount(commission)} {name} (3.00$)</span>
                         </div>
                     </div>
                     <div className={styles.copyBlock}>

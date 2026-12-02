@@ -4,39 +4,30 @@ import NavLinks from "../../Common/NavLinks/NavLinks";
 import useSubRoute from "../../../hooks/useSubRoute";
 import PopUpLink from "../PopUpLink/PopUpLink";
 import HistoryPopUpItem from "../../Common/HistoryPopUpItem/HistoryPopUpItem";
-import React, {useEffect, useState} from "react";
-import PopUp from "./PopUp/PopUp";
+import EmptyList from "../../Common/EmptyList/EmptyList";
+import React, {useState} from "react";
+import {useSelector} from "react-redux";
+import {getOrders} from "../../../store/selectors";
+import {COINS, PAIRS} from "../../../data/market";
+import FilterPopUp, {initialFilter, inRange} from "../FilterPopUp/FilterPopUp";
+
+const PAIR_ITEMS = PAIRS.map(([base, quote]) => ({value: `${base}/${quote}`, src: COINS[base].src}));
 
 const Orders = () => {
     let subroute = useSubRoute();
     const [popUp, setPopUp] = useState(false);
-    const [items, setItems] = useState([]);
+    const [filter, setFilter] = useState(initialFilter);
+    const orders = useSelector(getOrders);
 
-    const ordersInfo = {
-        'items': [
-            {date: "24-01-18", time: "20:29:05", accepted:true, type:'market', amount: "0.9141 USD", price: "55,691.68 USDT"},
-            {date: "24-01-18", time: "20:29:05", accepted:false, type:'limit', amount: "0.9141 USD", price: "55,691.68 USDT"},
-            {date: "24-01-18", time: "20:29:05", accepted:true, type:'market', amount: "0.9141 USD", price: "55,691.68 USDT"},
-            {date: "24-01-18", time: "20:29:05", accepted:true, type:'limit', amount: "0.9141 USD", price: "55,691.68 USDT"},
-            {date: "24-01-18", time: "20:29:05", accepted:true, type:'market', amount: "0.9141 USD", price: "55,691.68 USDT"},
-            {date: "24-01-18", time: "20:29:05", accepted:true, type:'limit', amount: "0.9141 USD", price: "55,691.68 USDT"},
-            {date: "24-01-18", time: "20:29:05", accepted:true, type:'market', amount: "0.9141 USD", price: "55,691.68 USDT"},
-            {date: "24-01-18", time: "20:29:05", accepted:true, type:'limit', amount: "0.9141 USD", price: "55,691.68 USDT"},
-            {date: "24-01-18", time: "20:29:05", accepted:true, type:'market', amount: "0.9141 USD", price: "55,691.68 USDT"}
-        ]
-    };
-
-    useEffect(() => {
-        setItems(ordersInfo.items);
-    }, []);
-
-    const openPopUp = () => {
-        setPopUp(true);
-    }
-
-    const closePopUp = () => {
-        setPopUp(false);
-    }
+    const visible = orders.filter(order => {
+        const isFiat = !!COINS[order.pair.split('/')[1]].fiat;
+        if (filter.type !== 'All' && order.type !== filter.type.toLowerCase()) return false;
+        if (!inRange(filter, order.time)) return false;
+        if (filter.item) return order.pair === filter.item;
+        if (filter.group === 'Crypto') return !isFiat;
+        if (filter.group === 'Fiat') return isFiat;
+        return true;
+    });
 
     return (
         <div>
@@ -44,18 +35,15 @@ const Orders = () => {
             <div className="wrap">
                 <NavLinks subroute={subroute} text1="Orders" link1="/history/orders" text2="Transactions" link2="/history/transactions"/>
                 <div className={styles.linkBlock}>
-                    <PopUpLink text="Filter" open={openPopUp}/>
+                    <PopUpLink text="Filter" open={() => setPopUp(true)}/>
                 </div>
                 <div className={styles.orderBlock}>
-                    {
-                        items.map(({date, time, amount, price, accepted, type}, index) => (
-                            <HistoryPopUpItem key={index} date={date} time={time} amount={amount}
-                                              price={price} accepted={accepted} type={type} parent="orders"/>
-                        ))
-                    }
+                    {visible.map(order => <HistoryPopUpItem key={order.id} order={order}/>)}
+                    {visible.length === 0 && <EmptyList text="No orders match the filter"/>}
                 </div>
             </div>
-            <PopUp closePopUp={closePopUp} isVisible={popUp}/>
+            <FilterPopUp isVisible={popUp} closePopUp={() => setPopUp(false)} filter={filter} setFilter={setFilter}
+                         typeOptions={['All', 'Limit', 'Market']} itemsTitle="Currency pair" items={PAIR_ITEMS}/>
         </div>
     )
 }

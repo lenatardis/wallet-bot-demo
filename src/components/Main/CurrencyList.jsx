@@ -25,7 +25,9 @@ const CurrencyList = ({cryptoCurrencies}) => {
                                     <p className={styles.addition}>{item.value2}</p>
                                 )}
                             </div>
-                            <span className={styles.fluctuation}>+0,73%</span>
+                            <span className={`${styles.fluctuation} ${item.change < 0 ? styles.negative : ''}`}>
+                                {item.change >= 0 ? '+' : '−'}{Math.abs(item.change).toFixed(2).replace('.', ',')}%
+                            </span>
                         </div>
                     </div>
                 )

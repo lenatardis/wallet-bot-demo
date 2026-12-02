@@ -1,35 +1,18 @@
 import styles from "./HistoryPopUp.module.scss";
-import React, {useEffect, useState} from "react";
+import React from "react";
+import {useDispatch, useSelector} from "react-redux";
 import HistoryPopUpItem from "../../../Common/HistoryPopUpItem/HistoryPopUpItem";
 import ClosePopUp from "../../../Common/ClosePopUp/ClosePopUp";
+import EmptyList from "../../../Common/EmptyList/EmptyList";
+import {getOrders} from "../../../../store/selectors";
+import {cancelOrder} from "../../../../store/user-slice";
 
-let historyInfo = {
-    'items': [
-        {date: "24-01-18", time: "20:29:05", amount: "0.9141 USD", price: "55,691.68 USDT"},
-        {date: "24-01-18", time: "20:15:10", amount: "0.9145 USD", price: "55,691.68 USDT"},
-        {date: "24-01-18", time: "20:09:08", amount: "0.9149 USD", price: "55,691.68 USDT"},
-        {date: "24-01-18", time: "20:20:05", amount: "0.9128 USD", price: "55,691.68 USDT"},
-        {date: "24-01-18", time: "19:29:05", amount: "0.9105 USD", price: "55,691.68 USDT"},
-        {date: "24-01-18", time: "19:20:07", amount: "0.9197 USD", price: "55,691.68 USDT"},
-        {date: "24-01-18", time: "19:10:00", amount: "0.9143 USD", price: "55,691.68 USDT"},
-        {date: "24-01-18", time: "15:00:45", amount: "0.9145 USD", price: "55,691.68 USDT"},
-        {date: "24-01-18", time: "14:30:40", amount: "0.9149 USD", price: "55,691.68 USDT"}
-    ]
-};
-
-const HistoryPopUp = ({closePopUp, isVisible}) => {
-    const [items, setItems] = useState([]);
-
-    useEffect(() => {
-        setItems(historyInfo.items);
-    }, []);
-
-    const handleDelete = (deleteIndex) => {
-        let updatedItems = [...items].filter((el, index) => {
-            return index !== deleteIndex
-        });
-        setItems(updatedItems);
-    }
+// "Open orders": orders waiting to fill, with a bin to cancel them.
+// "Orders' history": filled and cancelled orders.
+const HistoryPopUp = ({closePopUp, isVisible, mode}) => {
+    const dispatch = useDispatch();
+    const showOpen = mode === 'Open orders';
+    const orders = useSelector(getOrders).filter(o => (o.status === 'open') === showOpen);
 
     return (
         <div
@@ -39,11 +22,14 @@ const HistoryPopUp = ({closePopUp, isVisible}) => {
                     <ClosePopUp close={closePopUp}/>
                     <div className={`${styles['history-popup__scrollable-wrap']}`}>
                         {
-                            items.map(({date, time, amount, price}, index) => (
-                                <HistoryPopUpItem key={index} date={date} time={time} amount={amount}
-                                                  price={price} deleteItem={() => handleDelete(index)}/>
+                            orders.map(order => (
+                                <HistoryPopUpItem key={order.id} order={order} showType={false}
+                                                  onCancel={showOpen ? () => dispatch(cancelOrder(order.id)) : undefined}/>
                             ))
                         }
+                        {orders.length === 0 && (
+                            <EmptyList text={showOpen ? "No open orders" : "No orders yet"}/>
+                        )}
                     </div>
                 </div>
             </div>

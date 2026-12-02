@@ -10,19 +10,23 @@ import BtnBlock from "./BtnBlock";
 import HistoryPopUp from "./HistoryPopUp/HistoryPopUp";
 import CurrencyPopUp from "./CurrencyPopUp/CurrencyPopUp";
 import CustomRange from "./CustomRange/CustomRange";
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
+import {placeOrder} from "../../../store/user-slice";
+import {showDemoNotice} from "../../Common/DemoNotice/DemoNotice";
 import {getCurrencyInfo} from "../../../store/selectors";
-import {COINS, rate, balanceOf, toNumber, formatIn, formatPrice, formatAmount, plainPrice} from "../../../data/market";
+import {COINS, PAIRS, rate, balanceOf, toNumber, formatIn, formatPrice, formatAmount, plainPrice} from "../../../data/market";
+import useStoredState from "../../../hooks/useStoredState";
 
 const Spot = () => {
     let subroute = useSubRoute();
     const [selectedOption1, setSelectedOption1] = useState('Buy');
     const [selectedOption2, setSelectedOption2] = useState('Market');
-    const [selectedOption3, setSelectedOption3] = useState('Orders\' history');
+    const [selectedOption3, setSelectedOption3] = useState('');
     const [historyPopUp, setHistoryPopUp] = useState(false);
     const [currencyPopUp, setCurrencyPopUp] = useState(false);
     const [percent, setPercent] = useState(0);
-    const [pair, setPair] = useState(['ETH', 'USDT']);
+    const [pair, setPair] = useStoredState('spot-pair', ['ETH', 'USDT'],
+        saved => PAIRS.some(([b, q]) => b === saved[0] && q === saved[1]));
     const [base, quote] = pair;
     const marketPrice = rate(base, quote);
     const [limitPrice, setLimitPrice] = useState(() => plainPrice(marketPrice));
@@ -63,7 +67,7 @@ const Spot = () => {
 
     const closeHistoryPopUp = () => {
         setHistoryPopUp(false);
-        setSelectedOption3('Orders\' history');
+        setSelectedOption3('');
     }
 
     const openCurrencyPopUp = () => {
@@ -99,6 +103,22 @@ const Spot = () => {
     const balance = balanceOf(currencyInfo, balanceCoin);
     const total = isBuy ? balance * share : balance * share * price;
     const quantity = isBuy ? (price > 0 ? total / price : 0) : balance * share;
+
+    const dispatch = useDispatch();
+    const submitOrder = () => {
+        if (COINS[quote].fiat) {
+            showDemoNotice("Fiat trading isn't available in the demo");
+            return;
+        }
+        if (!(quantity > 0)) {
+            showDemoNotice("Choose an amount with the slider");
+            return;
+        }
+        dispatch(placeOrder({pair: `${base}/${quote}`, side: selectedOption1, type: isLimit ? 'limit' : 'market', amount: quantity, price}));
+        showDemoNotice(isLimit
+            ? `Limit order placed: see Open orders`
+            : `${isBuy ? 'Bought' : 'Sold'} ${formatAmount(quantity)} ${base}`);
+    };
 
     return (
         <div>
@@ -142,7 +162,7 @@ const Spot = () => {
                 </div>
                 <BtnBlock option={selectedOption1} priceType={selectedOption2} base={base} quote={quote}
                           price={formatPrice(price)}
-                          quantity={formatAmount(quantity)} total={formatIn(quote, total)}/>
+                          quantity={formatAmount(quantity)} total={formatIn(quote, total)} onSubmit={submitOrder}/>
                 <div className={`${styles['row']} ${styles['order-row']}`}>
                     {
                         radioButtonInfo.option_3.map(({name, value}) => (
@@ -151,7 +171,7 @@ const Spot = () => {
                         ))
                     }
                 </div>
-                <HistoryPopUp closePopUp={closeHistoryPopUp} isVisible={historyPopUp}/>
+                <HistoryPopUp closePopUp={closeHistoryPopUp} isVisible={historyPopUp} mode={selectedOption3}/>
                 <CurrencyPopUp closePopUp={closeCurrencyPopUp} isVisible={currencyPopUp}
                                selectedPair={pair} onSelectPair={selectPair}/>
             </div>
