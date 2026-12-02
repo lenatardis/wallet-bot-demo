@@ -14,7 +14,7 @@ $popup_gap: 111px;
     position: relative;
     transition: all 800ms;
     top: -1000px;
-    height: calc(100vh - #{$navigation_height});
+    height: calc(var(--app-height) - #{$navigation_height});
     background: #091223;
   }
 
@@ -28,12 +28,12 @@ $popup_gap: 111px;
   }
 
   :global(.wrap) {
-    height: calc(100vh - #{$navigation_height} - #{$header_height});
+    height: calc(var(--app-height) - #{$navigation_height} - #{$header_height});
     padding-top: 15px;
   }
 
   &__list-wrap {
-    height: calc(100vh - #{$navigation_height} - #{$header_height} - #{$popup_gap});
+    height: calc(var(--app-height) - #{$navigation_height} - #{$header_height} - #{$popup_gap});
     overflow: auto;
   }
 

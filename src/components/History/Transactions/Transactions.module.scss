@@ -9,5 +9,5 @@ $popup_gap: 193px;
 .transactionsBlock {
   height: auto;
   overflow: auto;
-  max-height: calc(100vh - #{$banner_height} - #{$header_height} - #{$navigation_height} - #{$popup_gap});
+  max-height: calc(var(--app-height) - #{$banner_height} - #{$header_height} - #{$navigation_height} - #{$popup_gap});
 }

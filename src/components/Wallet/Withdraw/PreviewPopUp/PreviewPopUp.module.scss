@@ -15,7 +15,7 @@ $popup_gap: 50px;
   }
 
   &__inner-wrap {
-    max-height: calc(100vh - #{$header_height} - #{$popup_gap});
+    max-height: calc(var(--app-height) - #{$header_height} - #{$popup_gap});
     overflow: auto;
   }
 

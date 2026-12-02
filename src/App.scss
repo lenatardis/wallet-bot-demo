@@ -1,3 +1,16 @@
+// Visible app height. Use var(--app-height) instead of 100vh everywhere:
+// on mobile, 100vh is taller than the visible area (browser address bar, Telegram's sheet).
+// Telegram sets --tg-viewport-stable-height; browsers fall back to 100dvh (or 100vh if unsupported).
+:root {
+  --app-height: var(--tg-viewport-stable-height, 100vh);
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-height: var(--tg-viewport-stable-height, 100dvh);
+  }
+}
+
 body {
   font: normal 16px 'Roboto', sans-serif;
   /*background: #1a1a1a;*/
@@ -90,13 +103,13 @@ em {
   margin: 0 auto;
 
   &.main-content {
-    min-height: 100vh;
+    min-height: var(--app-height);
     background: #091223;
   }
 
   .inner-wrap {
     width: 100%;
-    min-height: 100vh;
+    min-height: var(--app-height);
     position: relative;
     padding-bottom: 102px;
 

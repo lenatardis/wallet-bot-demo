@@ -25,6 +25,6 @@ $inner_gap: 201px;
 }
 
 .currencyWrap {
-  height: calc(100vh - #{$banner_height} - #{$header_height} - #{$inner_gap} - #{$navigation_height});
+  height: calc(var(--app-height) - #{$banner_height} - #{$header_height} - #{$inner_gap} - #{$navigation_height});
   overflow: auto;
 }

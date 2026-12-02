@@ -11,6 +11,6 @@ $popup_gap: 64px;
   &__scrollable-wrap {
     height: auto;
     overflow: auto;
-    max-height: calc(100vh - #{$header_height} - #{$popup_gap});
+    max-height: calc(var(--app-height) - #{$header_height} - #{$popup_gap});
   }
 }

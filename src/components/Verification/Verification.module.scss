@@ -8,7 +8,7 @@
 .vp-wrap {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - #{$banner_height} - #{$header_height});
+  height: calc(var(--app-height) - #{$banner_height} - #{$header_height});
 }
 
 .vp-button {

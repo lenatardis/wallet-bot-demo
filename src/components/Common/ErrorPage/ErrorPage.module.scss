@@ -3,7 +3,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 16px;
-  min-height: 100vh;
+  min-height: var(--app-height);
   padding: 24px 16px;
   text-align: center;
 

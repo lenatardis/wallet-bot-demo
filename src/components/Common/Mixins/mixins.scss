@@ -14,7 +14,7 @@
       background: #111E39;
       border-radius: 18px 18px 0 0;
       height: auto;
-      max-height: calc(100vh - #{$header_height});
+      max-height: calc(var(--app-height) - #{$header_height});
       position: relative;
       transition: all 800ms;
       bottom: -1000px;
@@ -43,7 +43,7 @@
     padding-top: 16px;
     background: #111E39;
     border-radius: $top-left-radius $top-right-radius 0 0;
-    height: calc(100vh - #{$banner_height} - #{$header_height});
+    height: calc(var(--app-height) - #{$banner_height} - #{$header_height});
     overflow: auto;
     transition: all 800ms;
     top: -1000px;

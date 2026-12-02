@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./DemoBanner.module.scss";
 
-// Always visible, fixed height ($banner_height): page layouts subtract it from 100vh.
+// Always visible, fixed height ($banner_height): page layouts subtract it from var(--app-height).
 const DemoBanner = () => (
     <div className={styles.banner} role="note">
         <span className={styles.badge}>Demo</span>
