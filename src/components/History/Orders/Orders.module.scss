@@ -7,6 +7,6 @@ $popup_gap: 148px;
 }
 
 .orderBlock {
-  height: calc(100vh - #{$header_height} - #{$popup_gap} - #{$navigation_height});
+  height: calc(100vh - #{$banner_height} - #{$header_height} - #{$popup_gap} - #{$navigation_height});
   overflow: auto;
 }

@@ -1,2 +1,4 @@
 $header_height: 90px;
 $navigation_height: 102px;
+// DemoBanner sits in the page flow above every page; subtract it from 100vh layouts
+$banner_height: 28px;

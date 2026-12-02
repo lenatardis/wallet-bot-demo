@@ -1,37 +1,13 @@
-import React, {useState} from "react";
+import React from "react";
 import styles from "./DemoBanner.module.scss";
 
-const STORAGE_KEY = "demo-banner-dismissed";
-
-const DemoBanner = () => {
-    const [visible, setVisible] = useState(() => {
-        try {
-            return sessionStorage.getItem(STORAGE_KEY) !== "1";
-        } catch {
-            return true;
-        }
-    });
-
-    if (!visible) return null;
-
-    const dismiss = () => {
-        try {
-            sessionStorage.setItem(STORAGE_KEY, "1");
-        } catch {
-            /* storage unavailable — just hide for this render */
-        }
-        setVisible(false);
-    };
-
-    return (
-        <div className={styles.banner} role="note">
-            <span className={styles.badge}>Demo</span>
-            <span className={styles.text}>All balances, transactions and addresses are fictional</span>
-            <button type="button" className={styles.close} onClick={dismiss} aria-label="Hide demo notice">
-                ×
-            </button>
-        </div>
-    );
-};
+// Always visible, fixed height ($banner_height): page layouts subtract it from 100vh.
+const DemoBanner = () => (
+    <div className={styles.banner} role="note">
+        <span className={styles.badge}>Demo</span>
+        <span className={`${styles.text} ${styles.long}`}>All balances, transactions and addresses are fictional</span>
+        <span className={`${styles.text} ${styles.short}`}>All data here is fictional</span>
+    </div>
+);
 
 export default DemoBanner;

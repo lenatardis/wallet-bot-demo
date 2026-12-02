@@ -1,6 +1,6 @@
 @import 'src/components/Common/Variables/variables';
 
-$gap_with_radio_with_sb: 317px;
+$gap_with_radio_with_sb: 319px;
 $gap_with_radio_without_sb: 263px;
 
 $gap_without_radio_without_sb: 211px;
@@ -30,19 +30,19 @@ $gap_without_radio_with_sb: 265px;
   padding-right: 16px;
 
   &.with-radio.with-sb {
-    height: calc(100vh - #{$navigation_height} - #{$header_height} - #{$gap_with_radio_with_sb});
+    height: calc(100vh - #{$banner_height} - #{$navigation_height} - #{$header_height} - #{$gap_with_radio_with_sb});
   }
 
   &.with-radio.without-sb {
-    height: calc(100vh - #{$navigation_height} - #{$header_height} - #{$gap_with_radio_without_sb});
+    height: calc(100vh - #{$banner_height} - #{$navigation_height} - #{$header_height} - #{$gap_with_radio_without_sb});
   }
 
   &.without-radio.without-sb {
-    height: calc(100vh - #{$navigation_height} - #{$header_height} - #{$gap_without_radio_without_sb});
+    height: calc(100vh - #{$banner_height} - #{$navigation_height} - #{$header_height} - #{$gap_without_radio_without_sb});
   }
 
   &.without-radio.with-sb {
-    height: calc(100vh - #{$navigation_height} - #{$header_height} - #{$gap_without_radio_with_sb});
+    height: calc(100vh - #{$banner_height} - #{$navigation_height} - #{$header_height} - #{$gap_without_radio_with_sb});
   }
 }
 

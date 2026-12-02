@@ -11,9 +11,9 @@
   }
 }
 
-$inner_gap: 114px;
+$inner_gap: 115px;
 
 .listWrap {
-  height: calc(100vh - #{$header_height} - #{$inner_gap});
+  height: calc(100vh - #{$banner_height} - #{$header_height} - #{$inner_gap});
   overflow: auto;
 }

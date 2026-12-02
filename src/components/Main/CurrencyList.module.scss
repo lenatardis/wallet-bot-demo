@@ -1,12 +1,12 @@
 @import 'src/components/Common/Variables/variables';
 
-$page_top: 286px;
+$page_top: 287px;
 
 .currency-list {
   background: #091223;
   padding-top: 25px;
   border-radius: 24px 24px 0 0;
-  height: calc(100vh - #{$page_top} - #{$navigation_height});
+  height: calc(100vh - #{$banner_height} - #{$page_top} - #{$navigation_height});
   overflow: auto;
 
   &__item {

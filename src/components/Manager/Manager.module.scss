@@ -6,6 +6,6 @@ $inner_gap:87px;
 }
 
 .listWrap {
-  height: calc(100vh - #{$header_height} - #{$inner_gap} - #{$navigation_height});
+  height: calc(100vh - #{$banner_height} - #{$header_height} - #{$inner_gap} - #{$navigation_height});
   overflow: auto;
 }

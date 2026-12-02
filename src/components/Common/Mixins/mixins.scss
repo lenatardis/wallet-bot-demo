@@ -43,14 +43,14 @@
     padding-top: 16px;
     background: #111E39;
     border-radius: $top-left-radius $top-right-radius 0 0;
-    height: calc(100vh - #{$header_height});
+    height: calc(100vh - #{$banner_height} - #{$header_height});
     overflow: auto;
     transition: all 800ms;
     top: -1000px;
   }
 
   &.popup-show {
-    top: $header_height;
+    top: $banner_height + $header_height;
 
     :global(.resize) {
       top: 0;

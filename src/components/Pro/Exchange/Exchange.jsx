@@ -17,10 +17,10 @@ import {setGiveCurrency, setGetCurrency} from "../../../store/user-slice";
 import {getGetCurrency, getGiveCurrency} from "../../../store/selectors";
 
 const cryptocurrencies = [
-    {name: 'Etherium', src: IconEtherium, abbreviation: 'ETH'},
-    {name: 'Bitcoin', src: IconBitcoin, abbreviation: 'BTC'},
-    {name: 'Tether', src: IconTether, abbreviation: 'USDT'},
-    {name: 'Litecoin', src: IconLitecoin, abbreviation: 'LTC'}
+    {name: 'Etherium', src: IconEtherium, abbreviation: 'ETH', available: '2,655.08984'},
+    {name: 'Bitcoin', src: IconBitcoin, abbreviation: 'BTC', available: '2,655.04'},
+    {name: 'Tether', src: IconTether, abbreviation: 'USDT', available: '2,655.0498'},
+    {name: 'Litecoin', src: IconLitecoin, abbreviation: 'LTC', available: '1.0000'}
 ];
 
 const Exchange = () => {
@@ -57,6 +57,19 @@ const Exchange = () => {
         setDropDownOpen2(false);
     };
 
+    const [swapTurns, setSwapTurns] = useState(0);
+
+    // Swap "Give" and "Get" currencies
+    const handleSwap = () => {
+        setSelectedCrypto1(selectedCrypto2);
+        setSelectedCrypto2(selectedCrypto1);
+        dispatch(setGiveCurrency(selectedCrypto2.abbreviation));
+        dispatch(setGetCurrency(selectedCrypto1.abbreviation));
+        setDropDownOpen1(false);
+        setDropDownOpen2(false);
+        setSwapTurns(turns => turns + 1);
+    };
+
     let navigate = useNavigate();
 
     return (
@@ -69,7 +82,7 @@ const Exchange = () => {
                         <div className={`${styles['exchange-block__item']}`}>
                             <div className={`${styles['title-row']}`}>
                                 <h2>Give</h2>
-                                <h2>Spot balance ETH</h2>
+                                <h2>Spot balance {selectedCrypto1.abbreviation}</h2>
                             </div>
                             <div>
                                 <span className={`${styles['number']}`}>0.00</span>
@@ -92,13 +105,13 @@ const Exchange = () => {
                                 </div>
                             </div>
                             <div className={`${styles['availability-row']}`}>
-                                <p>2,655.08984 ETH available</p>
+                                <p>{selectedCrypto1.available} {selectedCrypto1.abbreviation} available</p>
                             </div>
                         </div>
                         <div className={`${styles['exchange-block__item']}`}>
                             <div className={`${styles['title-row']}`}>
                                 <h2>Get</h2>
-                                <h2>Spot balance BTC</h2>
+                                <h2>Spot balance {selectedCrypto2.abbreviation}</h2>
                             </div>
                             <div>
                                 <span className={`${styles['number']}`}>0.00</span>
@@ -121,11 +134,12 @@ const Exchange = () => {
                                 </div>
                             </div>
                             <div className={`${styles['availability-row']}`}>
-                                <p>2,655.04 BTC available</p>
+                                <p>{selectedCrypto2.available} {selectedCrypto2.abbreviation} available</p>
                             </div>
                         </div>
-                        <button className={`${styles['switch-button']}`}>
-                            <img src={IconVerticalSwitch} alt=""/>
+                        <button type="button" className={`${styles['switch-button']}`} onClick={handleSwap}
+                                aria-label="Swap currencies">
+                            <img src={IconVerticalSwitch} alt="" style={{transform: `rotate(${swapTurns * 180}deg)`}}/>
                         </button>
                     </div>
                     <div className={styles.rateWrap}>

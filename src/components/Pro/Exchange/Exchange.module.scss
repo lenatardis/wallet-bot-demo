@@ -89,6 +89,11 @@
   border-radius:9.56px;
   border: none;
   z-index:2;
+  cursor: pointer;
+
+  img {
+    transition: transform 300ms ease;
+  }
 }
 
 .dropdownWrap {

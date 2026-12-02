@@ -1,21 +1,26 @@
+@import 'src/components/Common/Variables/variables';
+
 .banner {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px 6px 16px;
+  height: $banner_height;
+  padding: 0 12px;
+  overflow: hidden;
   background: #0D182E;
   border-bottom: 1px solid #1c2a47;
-  font-size: 12px;
+  box-sizing: border-box;
+  font-size: 11px;
   color: #8b97b0;
 }
 
 .badge {
   flex-shrink: 0;
-  padding: 3px 7px;
+  padding: 3px 6px;
   border-radius: 6px;
   background: #2C4A7E;
   color: #ffffff;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -23,19 +28,24 @@
 }
 
 .text {
-  flex: 1;
-  line-height: 1.3;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1;
 }
 
-.close {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: #8b97b0;
-  font-size: 18px;
-  line-height: 1;
-  cursor: pointer;
+// Narrow phones: the long text doesn't fit on one line, and the banner height is fixed
+.short {
+  display: none;
+}
+
+@media (max-width: 359px) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
 }
