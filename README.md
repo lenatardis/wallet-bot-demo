@@ -30,7 +30,7 @@ Browser version of a **Telegram Mini App** for a crypto wallet bot, so it can be
 
 ## Stack
 
-React 18 · Redux Toolkit · React Router 6 (lazy-loaded routes) · SCSS modules · MUI date fields · Vite · Vitest
+React 18 · Redux Toolkit · React Router 7 (lazy-loaded routes) · SCSS modules · MUI date fields · Vite · Vitest
 
 All prices, rates and balance values come from one fictional market model (`src/data/market.js`); balances, orders and transactions live in the Redux store and change with your actions. See the [Telegram version's README](https://github.com/lenatardis/tg-web-app-react#how-its-built) for details.
 
