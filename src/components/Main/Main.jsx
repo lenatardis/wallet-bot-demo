@@ -1,32 +1,25 @@
 import styles from "./Main.module.scss";
 import {useSelector} from "react-redux";
 import Header from "./Header";
-import {getUser} from "../../store/selectors";
-import IconTether from "../../assets/images/tether.svg";
-import IconBitcoin from "../../assets/images/bitcoin.svg";
-import IconEtherium from "../../assets/images/etherium.svg";
-import IconLitecoin from "../../assets/images/litecoin.svg";
-import IconSomecoin from "../../assets/images/somecoin.svg";
+import {getUser, getCurrencyInfo} from "../../store/selectors";
 import TotalBlock from "./TotalBlock";
 import CurrencyList from "./CurrencyList";
+import {COINS, walletAssets, walletTotalEur, formatPrice, format} from "../../data/market";
 
 import MainLinks from "./MainLinks";
 
 const Main = () => {
-    const {currency, total, sign} = useSelector(getUser)[0];
+    const {currency, sign} = useSelector(getUser)[0];
+    const currencyInfo = useSelector(getCurrencyInfo);
+    const total = walletTotalEur(currencyInfo);
 
-    const cryptoCurrencies = [
-        {icon: IconTether, name: 'USDT', value: '2878778.85', value2: ''},
-        {icon: IconBitcoin, name: 'BTC', value: '39945.3', value2: '45,423.00$'},
-        {icon: IconEtherium, name: 'ETH', value: ' 2222.08', value2: '2,453.41$'},
-        {icon: IconLitecoin, name: 'LTC', value: '65.76', value2: '69.27$'},
-        {icon: IconSomecoin, name: 'BNB', value: '319.84', value2: '319.8920$'},
-        {icon: IconTether, name: 'USDT', value: '2878778.85', value2: ''},
-        {icon: IconBitcoin, name: 'BTC', value: '39945.3', value2: '45,423.00$'},
-        {icon: IconEtherium, name: 'ETH', value: ' 2222.08', value2: '2,453.41$'},
-        {icon: IconLitecoin, name: 'LTC', value: '65.76', value2: '69.27$'},
-        {icon: IconSomecoin, name: 'BNB', value: '319.84', value2: '319.8920$'}
-    ]
+    // Each coin: market price in USDT, and the value of the wallet's holding in USD
+    const cryptoCurrencies = walletAssets(currencyInfo).map(({code, src, usd}) => ({
+        icon: src,
+        name: code,
+        value: formatPrice(COINS[code].usd / COINS.USDT.usd),
+        value2: `${format(usd, 2)}$`,
+    }));
 
     return (
         <div className={styles.main}>

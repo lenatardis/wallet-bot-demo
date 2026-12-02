@@ -18,8 +18,8 @@ const initialState = {
 
     currencyInfo: [
         {name: "USDT", commercial: 0, warrants: 0, balance: '2,655.0498', src: IconTether, networks: ['TRC20', 'ERC20']},
-        {name: "BTC", commercial: 0, warrants: 0, balance: 0, src: IconBitcoin, networks: ['BTC']},
-        {name: "LTC", commercial: 0, warrants: 0, balance: 0, src: IconLitecoin, networks: ['LTC']},
+        {name: "BTC", commercial: 0, warrants: 0, balance: 0.0425, src: IconBitcoin, networks: ['BTC']},
+        {name: "LTC", commercial: 0, warrants: 0, balance: 12.5, src: IconLitecoin, networks: ['LTC']},
         {name: "ETH", commercial: 0, warrants: 0, balance: 3, src: IconEtherium, networks: ['ERC20']},
         {name: "BNB", commercial: 0, warrants: 0, balance: 1, src: IconSomecoin, networks: ['BSC']},
         {name: "TRX", commercial: 0, warrants: 0, balance: 1, src: IconTRX, networks: ['TRC20']},

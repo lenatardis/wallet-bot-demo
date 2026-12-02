@@ -47,9 +47,35 @@ export const formatPrice = (value) => value.toLocaleString('en-US', {
 // Plain number for inputs (no thousands separators, no trailing zeros)
 export const plainPrice = (value) => String(parseFloat(value.toFixed(priceDigits(value))));
 
-// Coin amounts: 4 decimals, 6 for small amounts
-export const formatAmount = (value) => format(value, value !== 0 && value < 1 ? 6 : 4);
+// Coin amounts: 4 decimals, up to 6 for small amounts
+export const formatAmount = (value) => value.toLocaleString('en-US', {
+    minimumFractionDigits: 4,
+    maximumFractionDigits: value !== 0 && value < 1 ? 6 : 4,
+});
 
 // Totals: 2 decimals for fiat and stablecoins, coin precision otherwise
 export const formatIn = (code, value) =>
     (COINS[code].fiat || code === 'USDT' ? format(value, 2) : formatAmount(value));
+
+// Wallet coins with their USD value, from the store's currencyInfo
+export const walletAssets = (currencyInfo) => currencyInfo
+    .filter(c => COINS[c.name])
+    .map(c => {
+        const balance = toNumber(c.balance);
+        return {code: c.name, name: COINS[c.name].name, src: COINS[c.name].src, balance, usd: balance * COINS[c.name].usd};
+    });
+
+// Rows for balance lists (Deposit, Withdraw, Manager): "2,655.0498 USDT" / "2,655.05 USD"
+export const balanceRows = (currencyInfo) => walletAssets(currencyInfo).map(({code, src, balance, usd}) => ({
+    src,
+    name: code === 'USDT' ? 'Tether USD' : code,
+    abbr: code === 'USDT' ? 'USDT' : undefined,
+    value: `${formatAmount(balance)} ${code}`,
+    value2: `${format(usd, 2)} USD`,
+}));
+
+// Total of all wallets in EUR, written the European way: "15 568,93"
+export const walletTotalEur = (currencyInfo) => {
+    const usd = walletAssets(currencyInfo).reduce((sum, a) => sum + a.usd, 0);
+    return format(usd / COINS.EUR.usd, 2).replace(/,/g, ' ').replace('.', ',');
+};

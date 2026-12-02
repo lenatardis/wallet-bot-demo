@@ -3,32 +3,15 @@ import Header from "../../Common/Header/Header";
 import useSubRoute from "../../../hooks/useSubRoute";
 import NavLinks from "../../Common/NavLinks/NavLinks";
 import ListItem from "../../Common/ListItem/ListItem";
-import IconTether from "../../../assets/images/tether.svg";
-import IconBitcoin from "../../../assets/images/bitcoin.svg";
-import IconEtherium from "../../../assets/images/etherium.svg";
-import IconLitecoin from "../../../assets/images/litecoin.svg";
-import IconSomecoin from "../../../assets/images/somecoin.svg";
-import IconTRX from "../../../assets/images/trx.svg";
 import React from "react";
+import {balanceRows} from "../../../data/market";
+import {getCurrencyInfo} from "../../../store/selectors";
+import {useSelector} from "react-redux";
 
 const Crypto = () => {
     let subroute = useSubRoute();
 
-    const cryptoCurrencies = [
-        {src: IconTether, name: 'Tether USD', value: '2,655.0498 USDT', value2: '0.00 USD'},
-        {src: IconBitcoin, name: 'BTC', value: '0.0000012 BTC', value2: '0.00 USD'},
-        {src: IconEtherium, name: 'ETH', value: '5,453.000 ETH', value2: '0.00 USD'},
-        {src: IconLitecoin, name: 'LTC', value: '1.0000 LNC', value2: '0.00 USD'},
-        {src: IconSomecoin, name: 'BNB', value: '0.000032 BNB', value2: '0.00 USD'},
-        {src: IconTRX, name: 'TRX', value: '2,655.0498 TRX', value2: '0.00 USD'},
-        {src: IconTether, name: 'Tether USD', value: '2,655.0498 USDT', value2: '0.00 USD'},
-        {src: IconBitcoin, name: 'BTC', value: '0.0000012 BTC', value2: '0.00 USD'},
-        {src: IconEtherium, name: 'ETH', value: '5,453.000 ETH', value2: '0.00 USD'},
-        {src: IconLitecoin, name: 'LTC', value: '1.0000 LNC', value2: '0.00 USD'},
-        {src: IconSomecoin, name: 'BNB', value: '0.000032 BNB', value2: '0.00 USD'},
-        {src: IconTRX, name: 'TRX', value: '2,655.0498 TRX', value2: '0.00 USD'},
-
-    ]
+    const cryptoCurrencies = balanceRows(useSelector(getCurrencyInfo));
     return (
         <div>
             <Header back text="Manager" menu/>
