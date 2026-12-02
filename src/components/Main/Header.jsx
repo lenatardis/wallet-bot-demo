@@ -23,7 +23,6 @@ const Header = ({qr}) => {
     };
 
     function onQrScanned(text) {
-        console.log(text);
         return true;
     }
 

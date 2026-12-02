@@ -22,7 +22,5 @@ export default defineConfig({
     },
     build: {
         outDir: 'build',
-        // Single bundle is ~175 kB gzipped (same as the CRA build); fine for this app
-        chunkSizeWarningLimit: 600,
     },
 });
