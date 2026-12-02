@@ -1,9 +1,8 @@
 import styles from "./NavLinks.module.scss";
-import {Link, useNavigate} from "react-router-dom";
+import {Link} from "react-router-dom";
 import React from "react";
 
 const NavLinks = ({subroute, text1, text2, link1, link2}) => {
-    let navigate = useNavigate();
 
     return (
         <div className={styles['navlink-row']}>

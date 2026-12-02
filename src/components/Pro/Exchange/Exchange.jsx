@@ -2,7 +2,7 @@ import styles from "./Exchange.module.scss";
 import Header from "../../Common/Header/Header";
 import useSubRoute from "../../../hooks/useSubRoute";
 import NavLinks from "../../Common/NavLinks/NavLinks";
-import React, {useState, useRef, useEffect} from "react";
+import React, {useState, useRef} from "react";
 import IconEtherium from "../../../assets/images/etherium.svg";
 import IconBitcoin from "../../../assets/images/bitcoin.svg";
 import IconUp from "../../../assets/images/up.svg";

@@ -2,6 +2,7 @@ import {useEffect} from "react";
 import {useTelegram} from "./hooks/useTelegram";
 import Layout from "./components/Layout/Layout";
 import Main from "./components/Main/Main";
+import ErrorPage from "./components/Common/ErrorPage/ErrorPage";
 import {
     createHashRouter,
     RouterProvider,
@@ -16,6 +17,7 @@ const router = createHashRouter([
     {
         path: "/",
         Component: Layout,
+        ErrorBoundary: ErrorPage,
         children: [
             {index: true, Component: Main},
             {path: "history", lazy: page(() => import("./components/History/History"))},
@@ -62,7 +64,7 @@ function App() {
 
     return (
         <div className="resize main-content">
-            <RouterProvider router={router}/>
+            <RouterProvider router={router} future={{v7_startTransition: true}}/>
         </div>
     );
 }

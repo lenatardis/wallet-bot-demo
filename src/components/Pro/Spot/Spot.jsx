@@ -52,7 +52,7 @@ const Spot = () => {
         ],
         option_3: [
             {name: "option3", value: "Open orders"},
-            {name: "option3", value: "Orders\' history"}
+            {name: "option3", value: "Orders' history"}
         ]
     };
 

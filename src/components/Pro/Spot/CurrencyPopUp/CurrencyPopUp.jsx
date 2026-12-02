@@ -17,7 +17,7 @@ const CurrencyPopUp = ({
                            setChecked
                        }) => {
 
-    const buttonArray = ['BTC', 'ETH', 'FIAT', 'LTK', 'BNB', 'BSV', 'DOGE', 'ETC', 'SOL', 'ENJ'];
+    const buttonArray = ['BTC', 'ETH', 'FIAT', 'LTC', 'BNB', 'BSV', 'DOGE', 'ETC', 'SOL', 'ENJ'];
 
     const listInfo = {
         items: [

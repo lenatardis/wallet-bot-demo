@@ -7,11 +7,12 @@ import RadioButtonRow from "../Common/RadioButtonRow/RadioButtonRow";
 import IconBitcoin from "../../assets/images/bitcoin.svg";
 import SearchInput from "../Common/Search/Search";
 import {DateField} from '@mui/x-date-pickers/DateField';
-import dayjs, {Dayjs} from 'dayjs';
+import dayjs from 'dayjs';
 import {DemoContainer} from '@mui/x-date-pickers/internals/demo';
 import {LocalizationProvider} from '@mui/x-date-pickers/LocalizationProvider';
 import {AdapterDayjs} from '@mui/x-date-pickers/AdapterDayjs';
 import Button from "../Common/Button";
+import EmptyList from "../Common/EmptyList/EmptyList";
 
 const CVV = () => {
     const [selectedOption1, setSelectedOption1] = useState('Orders');
@@ -46,6 +47,11 @@ const CVV = () => {
             {name: "option_4", value: "BTC/XLM"},
         ]
     };
+
+    // All demo pairs are crypto, so "Fiat" shows the empty state.
+    const query = searchInputValue.trim().toLowerCase();
+    const filteredPairs = radioButtonInfo.option_4.filter(({value}) =>
+        selectedOption3 !== 'Fiat' && (!query || value.toLowerCase().includes(query)));
 
     useEffect(() => {
         const calculateStartDate = () => {
@@ -119,11 +125,12 @@ const CVV = () => {
                     }
                 </div>
                 {
-                    radioButtonInfo.option_4.map(({name, value}) => (
+                    filteredPairs.map(({name, value}) => (
                         <RadioButtonRow key={value} name={name} value={value} selected={selectedOption4}
                                         onSelect={setSelectedOption4} src={IconBitcoin}/>
                     ))
                 }
+                {filteredPairs.length === 0 && <EmptyList/>}
                 <Button text="Get CVV" className={`${styles['cvv-btn']}`} handleClick={null}/>
             </div>
         </div>

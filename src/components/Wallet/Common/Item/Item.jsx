@@ -2,7 +2,6 @@ import styles from "./Item.module.scss";
 import IconArrow from "../../../../assets/images/arr-gr.svg";
 import CopyItem from "../../../Common/CopyItem/CopyItem";
 import IconPencil from "../../../../assets/images/pencil.svg";
-import {useRef, useState} from "react";
 import {useDispatch} from "react-redux";
 
 const Item = ({

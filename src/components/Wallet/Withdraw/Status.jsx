@@ -8,16 +8,16 @@ import {
     getCurrencyToWithdrawInfo,
     getCurrencyToWithdrawNetwork
 } from "../../../store/selectors";
-import React, {useState} from "react";
+import React from "react";
 import Button from "../../Common/Button";
 import CurrencyPanel from "./CurrencyPanel";
 import CopyItem from "../../Common/CopyItem/CopyItem";
 
 const Status = () => {
-    let {name, src} = useSelector(getCurrencyToWithdrawInfo) ?? {};
+    let {name} = useSelector(getCurrencyToWithdrawInfo) ?? {};
     let amount = useSelector(getAmountToWithdraw);
     let randomNumber = 40.98;
-    let total = (parseFloat(amount) + randomNumber).toFixed(2);
+    let total = ((parseFloat(amount) || 0) + randomNumber).toFixed(2);
     let selectedNetwork = useSelector(getCurrencyToWithdrawNetwork);
     let address = useSelector(getAddressToWithdraw);
     let navigate = useNavigate();
@@ -49,13 +49,13 @@ const Status = () => {
                         </div>
                         <div>
                             <span>Wallet</span>
-                            <span>{address.slice(0, 5) + '...' + address.slice(id.length - 2, address.length)}</span>
+                            <span>{address.length > 12 ? `${address.slice(0, 5)}...${address.slice(-5)}` : address || '—'}</span>
                         </div>
                     </div>
                     <div className={styles.infoBlock}>
                         <div className={styles.commissionRow}>
                             <span>Commission</span>
-                            <span>0 ? (0,00$)</span>
+                            <span>0 {name} (0.00$)</span>
                         </div>
                     </div>
                     <div className={styles.copyBlock}>
@@ -65,7 +65,7 @@ const Status = () => {
                         </div>
                         <CopyItem code={id}/>
                     </div>
-                    <Button text="View on block exprorer" className={styles.btn} handleClick={null} transparent/>
+                    <Button text="View on block explorer" className={styles.btn} handleClick={null} transparent/>
                 </div>
             </div>
         </div>

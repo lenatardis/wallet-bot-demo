@@ -4,12 +4,9 @@ import styles from "./Warning.module.scss";
 import IconLock from "../../assets/images/lock.svg";
 import Button from "../Common/Button";
 import {useNavigate} from "react-router-dom";
-import {setGoogleAuth} from "../../store/user-slice";
-import {useDispatch} from "react-redux";
 
 const Warning = () => {
     let navigate = useNavigate();
-    let dispatch = useDispatch();
 
     const handleContinue = () => {
         navigate('/verification/confirmation');

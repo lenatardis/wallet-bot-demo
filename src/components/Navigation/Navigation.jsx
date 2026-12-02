@@ -1,5 +1,5 @@
 import styles from "./Navigation.module.scss";
-import {useNavigate, Link, useLocation} from "react-router-dom";
+import {Link} from "react-router-dom";
 import usePageName from "../../hooks/usePageName";
 import IconMain from '../../assets/images/main.svg';
 import IconWallet from '../../assets/images/wallet.svg';
@@ -9,7 +9,6 @@ import IconHistory from '../../assets/images/history.svg';
 
 
 const Navigation = () => {
-    let navigate = useNavigate();
     const currentPageName = usePageName();
 
     const isActive = (pageName) => {

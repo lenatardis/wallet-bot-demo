@@ -7,11 +7,9 @@ import IconBitcoin from "../../assets/images/bitcoin.svg";
 import IconEtherium from "../../assets/images/etherium.svg";
 import IconLitecoin from "../../assets/images/litecoin.svg";
 import IconSomecoin from "../../assets/images/somecoin.svg";
-import IconLoader from "../../assets/images/loading.svg";
 import TotalBlock from "./TotalBlock";
 import CurrencyList from "./CurrencyList";
 
-import {Link} from "react-router-dom";
 import MainLinks from "./MainLinks";
 
 const Main = () => {

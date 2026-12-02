@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from "react";
+import React, {useEffect, useState} from "react";
 import Header from "../Common/Header/Header";
 import styles from "./Switcher_page.module.scss";
 import Switcher from "./Switcher";
@@ -37,15 +37,9 @@ const SwitcherPage = () => {
     }, [isGoogleAuthEnabled]);
 
     const toggleGoogleAuth = () => {
-        setGoogleAuthEnabled(prevState => {
-            if (prevState) {
-                navigate('/verification/warning');
-            }
-            if (!prevState) {
-                navigate('/verification');
-            }
-            return !prevState;
-        });
+        // Navigate outside the state updater: updaters must not have side effects
+        navigate(googleAuthEnabled ? '/verification/warning' : '/verification');
+        setGoogleAuthEnabled(!googleAuthEnabled);
     };
 
     return (

@@ -1,12 +1,11 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import styles from "./Header.module.scss";
-import {useNavigate, Link} from "react-router-dom";
+import {Link} from "react-router-dom";
 import IconAccount from '../../assets/images/account.svg';
 import IconQr from '../../assets/images/qr_icon.svg';
 import {useTelegram} from "../../hooks/useTelegram";
 
 const Header = ({qr}) => {
-    let navigate = useNavigate();
 
     const {tg} = useTelegram();
 

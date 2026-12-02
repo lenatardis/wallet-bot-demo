@@ -3,7 +3,7 @@ import ClosePopUp from "../../../Common/ClosePopUp/ClosePopUp";
 import React, {useEffect, useState} from "react";
 import RadioButton from "../../../Common/RadioButton/RadioButton";
 import {LocalizationProvider} from "@mui/x-date-pickers/LocalizationProvider";
-import dayjs, {Dayjs} from 'dayjs';
+import dayjs from 'dayjs';
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import {DemoContainer} from "@mui/x-date-pickers/internals/demo";
 import {DateField} from "@mui/x-date-pickers/DateField";
