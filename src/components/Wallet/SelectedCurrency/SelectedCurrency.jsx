@@ -12,7 +12,7 @@ import RadioButton from "../../Common/RadioButton/RadioButton";
 import Item from "../Common/Item/Item.jsx";
 import React, {useEffect, useState} from "react";
 import NetworkPopUp from "../NetworkPopup/Popup";
-import {deleteWallet, setNetwork} from "../../../store/user-slice";
+import {deleteWallet, setNetwork, setCurrencyToDeposit, setCurrencyToDepositNetwork, setWalletToDepositInfo} from "../../../store/user-slice";
 import SettingsPopUp from "../SettingPopup/Popup";
 import IconAdd from '../../../assets/images/add.svg';
 import CreateWalletPopUp from "../CreateWalletPopup/Popup";
@@ -152,6 +152,14 @@ const SelectedCurrencyWallet = () => {
         hideDeleteButton();
     }
 
+    // "Deposit" on an address card: show the QR for that address
+    const depositTo = ({address, name: walletName, network}) => {
+        dispatch(setCurrencyToDeposit(selectedCurrencyInfo.name));
+        dispatch(setCurrencyToDepositNetwork(network));
+        dispatch(setWalletToDepositInfo({address, name: walletName}));
+        navigate('/wallet/deposit/qr');
+    };
+
     const handleDeleteClick = (event, address, network) => {
         event.stopPropagation();
         dispatch(deleteWallet({address, network}));
@@ -198,6 +206,7 @@ const SelectedCurrencyWallet = () => {
                                           hideDeleteButton={hideDeleteButton}
                                           isDeleteButtonVisible={activeDeleteButtonId === address}
                                           handleItemClick={() => handleItemClick(address)}
+                                          onDeposit={() => depositTo({address, name, network})}
                                     />
                                 </div>
                             ))

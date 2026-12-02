@@ -11,6 +11,7 @@ import IconInfo from "../../../assets/images/info.svg";
 import Button from "../../Common/Button";
 import {setAddressToWithdraw, setAmountToWithdraw} from "../../../store/user-slice";
 import PreviewPopUp from "./PreviewPopUp/PreviewPopUp";
+import {showDemoNotice} from "../../Common/DemoNotice/DemoNotice";
 
 const CurrencyToWithdraw = () => {
     const [fullAddress, setFullAddress] = useState('');
@@ -58,10 +59,11 @@ const CurrencyToWithdraw = () => {
             try {
                 tg.showScanQrPopup(scanParams, onQrScanned);
             } catch (error) {
-                console.error("Error showing QR popup:", error);
+                // Outside Telegram the method exists but isn't supported
+                showDemoNotice("QR scanner works only inside Telegram");
             }
         } else {
-            console.error("Telegram API or showScanQrPopup method not available.");
+            showDemoNotice("QR scanner works only inside Telegram");
         }
     }
 

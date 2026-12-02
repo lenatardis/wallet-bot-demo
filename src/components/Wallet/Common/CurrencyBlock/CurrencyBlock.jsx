@@ -41,7 +41,7 @@ const CurrencyBlock = ({name, commercial, warrants, balance, src, handleClick, s
                 <div>
                     <div>
                         <img src={IconInfo} alt=""/>
-                        <span>2,000 USDT deposit is processing.</span>
+                        <span>A {name} deposit is processing.</span>
                     </div>
                 </div>
             </div>}

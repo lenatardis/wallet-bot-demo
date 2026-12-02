@@ -5,7 +5,7 @@ import IconPencil from "../../../../assets/images/pencil.svg";
 import {useDispatch} from "react-redux";
 
 const Item = ({
-                  name, address, network, currency, index, openPopUp, deposit, handleNavigation,
+                  name, address, network, currency, index, openPopUp, deposit, handleNavigation, onDeposit,
                   showDeleteButton = () => {
                   },
                   hideDeleteButton = () => {
@@ -72,7 +72,8 @@ const Item = ({
                     </span>
                 </div>
                 <div>
-                    {!currency && !deposit && <a className={styles.arrBlock}>
+                    {!currency && !deposit && <a className={styles.arrBlock}
+                                                  onClick={onDeposit ? (e) => { e.stopPropagation(); onDeposit(); } : undefined}>
                         <span>Deposit</span>
                         <button>
                             <img src={IconArrow} alt=""/>

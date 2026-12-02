@@ -4,6 +4,7 @@ import {Link} from "react-router-dom";
 import IconAccount from '../../assets/images/account.svg';
 import IconQr from '../../assets/images/qr_icon.svg';
 import {useTelegram} from "../../hooks/useTelegram";
+import {showDemoNotice} from "../Common/DemoNotice/DemoNotice";
 
 const Header = ({qr}) => {
 
@@ -30,10 +31,11 @@ const Header = ({qr}) => {
             try {
                 tg.showScanQrPopup(scanParams, onQrScanned);
             } catch (error) {
-                console.error("Error showing QR popup:", error);
+                // Outside Telegram the method exists but isn't supported
+                showDemoNotice("QR scanner works only inside Telegram");
             }
         } else {
-            console.error("Telegram API or showScanQrPopup method not available.");
+            showDemoNotice("QR scanner works only inside Telegram");
         }
     }
 

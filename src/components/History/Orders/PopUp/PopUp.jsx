@@ -137,7 +137,7 @@ const PopUp = ({isVisible, closePopUp}) => {
                         ))
                     }
                     <div className={styles.btnRow}>
-                        <Button text="Done" handleClick={null} className={styles.btn}/>
+                        <Button text="Done" handleClick={closePopUp} className={styles.btn}/>
                         <Button text="Get CSV" handleClick={() => showDemoNotice()} className={styles.darkBtn}/>
                     </div>
                 </div>
