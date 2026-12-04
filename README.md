@@ -4,7 +4,7 @@
 
 Browser version of a **Telegram Mini App** for a crypto wallet bot, so it can be tried without Telegram.
 
-**Live:** [lenatardis.github.io/wallet-bot-demo](https://lenatardis.github.io/wallet-bot-demo/) · Telegram version: [@avreactbot](https://t.me/avreactbot) ([source](https://github.com/lenatardis/tg-web-app-react))
+**Live:** [lenatardis.github.io/wallet-bot-demo](https://lenatardis.github.io/wallet-bot-demo/) · Telegram version: [@avreactbot](https://t.me/avreactbot) ([source](https://github.com/lenatardis/tg-web-app-crypto-bot-react))
 
 > **Demo only.** No backend is connected. All balances, transactions, addresses and IDs are fictional. Actions you take (orders, exchanges, withdrawals) change the demo data until you reload.
 
@@ -32,7 +32,7 @@ Browser version of a **Telegram Mini App** for a crypto wallet bot, so it can be
 
 React 18 · Redux Toolkit · React Router 7 (lazy-loaded routes) · SCSS modules · MUI date fields · Vite · Vitest
 
-All prices, rates and balance values come from one fictional market model (`src/data/market.js`); balances, orders and transactions live in the Redux store and change with your actions. See the [Telegram version's README](https://github.com/lenatardis/tg-web-app-react#how-its-built) for details.
+All prices, rates and balance values come from one fictional market model (`src/data/market.js`); balances, orders and transactions live in the Redux store and change with your actions. See the [Telegram version's README](https://github.com/lenatardis/tg-web-app-crypto-bot-react#how-its-built) for details.
 
 ## Differences from the Telegram version
 
